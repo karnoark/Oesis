@@ -1,0 +1,108 @@
+strict digraph "dependency-cruiser output"{
+    rankdir="LR" splines="true" overlap="false" nodesep="0.16" ranksep="0.18" fontname="Helvetica-bold" fontsize="9" style="rounded,bold,filled" fillcolor="#ffffff" compound="true"
+    node [shape="box" style="rounded, filled" height="0.2" color="black" fillcolor="#ffffcc" fontcolor="black" fontname="Helvetica" fontsize="9"]
+    edge [arrowhead="normal" arrowsize="0.6" penwidth="2.0" color="#00000033" fontname="Helvetica" fontsize="9"]
+
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" "@/components/about-panel" [label=<about-panel> tooltip="about-panel" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" "@/components/ghost-panel" [label=<ghost-panel> tooltip="ghost-panel" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" "@/components/graph-area" [label=<graph-area> tooltip="graph-area" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" "@/components/intro-modal" [label=<intro-modal> tooltip="intro-modal" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" "@/components/kanban-area" [label=<kanban-area> tooltip="kanban-area" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" "@/components/mobile-wall" [label=<mobile-wall> tooltip="mobile-wall" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" "@/components/project-sidebar" [label=<project-sidebar> tooltip="project-sidebar" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" "@/components/status-bar" [label=<status-bar> tooltip="status-bar" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" "@/components/tile-card" [label=<tile-card> tooltip="tile-card" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" "@/components/tile-index" [label=<tile-index> tooltip="tile-index" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" "@/components/tiling-area" [label=<tiling-area> tooltip="tiling-area" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" subgraph "cluster_@/components/ui" {label="ui" "@/components/ui/sheet" [label=<sheet> tooltip="sheet" ] } } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/components" {label="components" "@/components/vim-input" [label=<vim-input> tooltip="vim-input" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/lib" {label="lib" "@/lib/ai-enrich" [label=<ai-enrich> tooltip="ai-enrich" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/lib" {label="lib" "@/lib/ai-ghost" [label=<ai-ghost> tooltip="ai-ghost" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/lib" {label="lib" "@/lib/ai-settings" [label=<ai-settings> tooltip="ai-settings" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/lib" {label="lib" "@/lib/content-types" [label=<content-types> tooltip="content-types" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/lib" {label="lib" "@/lib/detect-content-type" [label=<detect-content-type> tooltip="detect-content-type" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/lib" {label="lib" "@/lib/export" [label=<export> tooltip="export" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/lib" {label="lib" "@/lib/initial-data" [label=<initial-data> tooltip="initial-data" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/lib" {label="lib" "@/lib/nodepad-format" [label=<nodepad-format> tooltip="nodepad-format" ] } }
+    subgraph "cluster_@" {label="@" subgraph "cluster_@/lib" {label="lib" "@/lib/utils" [label=<utils> tooltip="utils" ] } }
+    subgraph "cluster_app" {label="app" subgraph "cluster_app/api" {label="api" subgraph "cluster_app/api/fetch-url" {label="fetch-url" "app/api/fetch-url/route.ts" [label=<route.ts> tooltip="route.ts" URL="app/api/fetch-url/route.ts" fillcolor="#ddfeff"] } } }
+    "app/api/fetch-url/route.ts" -> "net" [style="dashed" penwidth="1.0"]
+    subgraph "cluster_app" {label="app" "app/globals.css" [label=<globals.css> tooltip="globals.css" URL="app/globals.css" ] }
+    subgraph "cluster_app" {label="app" "app/layout.tsx" [label=<layout.tsx> tooltip="layout.tsx" URL="app/layout.tsx" fillcolor="#bbfeff"] }
+    "app/layout.tsx" -> "app/globals.css"
+    "app/layout.tsx" -> "@/components/mobile-wall"
+    subgraph "cluster_app" {label="app" "app/not-found.tsx" [label=<not-found.tsx> tooltip="not-found.tsx" URL="app/not-found.tsx" fillcolor="#ccffcc"] }
+    subgraph "cluster_app" {label="app" "app/opengraph-image.tsx" [label=<opengraph-image.tsx> tooltip="opengraph-image.tsx" URL="app/opengraph-image.tsx" fillcolor="#ccffcc"] }
+    subgraph "cluster_app" {label="app" "app/page.tsx" [label=<page.tsx> tooltip="page.tsx" URL="app/page.tsx" fillcolor="#bbfeff"] }
+    "app/page.tsx" -> "@/components/ghost-panel"
+    "app/page.tsx" -> "@/components/graph-area"
+    "app/page.tsx" -> "@/components/intro-modal"
+    "app/page.tsx" -> "@/components/kanban-area"
+    "app/page.tsx" -> "@/components/project-sidebar"
+    "app/page.tsx" -> "@/components/status-bar"
+    "app/page.tsx" -> "@/components/tile-index"
+    "app/page.tsx" -> "@/components/tiling-area"
+    "app/page.tsx" -> "@/components/vim-input"
+    "app/page.tsx" -> "@/lib/ai-enrich"
+    "app/page.tsx" -> "@/lib/ai-ghost"
+    "app/page.tsx" -> "@/lib/ai-settings"
+    "app/page.tsx" -> "@/lib/detect-content-type"
+    "app/page.tsx" -> "@/lib/export"
+    "app/page.tsx" -> "@/lib/initial-data"
+    "app/page.tsx" -> "@/lib/nodepad-format"
+    subgraph "cluster_components" {label="components" "components/about-panel.tsx" [label=<about-panel.tsx> tooltip="about-panel.tsx" URL="components/about-panel.tsx" fillcolor="#bbfeff"] }
+    "components/about-panel.tsx" -> "@/components/ui/sheet"
+    "components/about-panel.tsx" -> "@/lib/content-types"
+    "components/about-panel.tsx" -> "@/lib/utils"
+    subgraph "cluster_components" {label="components" "components/ghost-panel.tsx" [label=<ghost-panel.tsx> tooltip="ghost-panel.tsx" URL="components/ghost-panel.tsx" fillcolor="#ccffcc"] }
+    subgraph "cluster_components" {label="components" "components/graph-area.tsx" [label=<graph-area.tsx> tooltip="graph-area.tsx" URL="components/graph-area.tsx" fillcolor="#bbfeff"] }
+    "components/graph-area.tsx" -> "components/graph-detail-panel.tsx"
+    "components/graph-area.tsx" -> "@/lib/content-types"
+    "components/graph-area.tsx" -> "@/lib/utils"
+    subgraph "cluster_components" {label="components" "components/graph-detail-panel.tsx" [label=<graph-detail-panel.tsx> tooltip="graph-detail-panel.tsx" URL="components/graph-detail-panel.tsx" fillcolor="#bbfeff"] }
+    "components/graph-detail-panel.tsx" -> "@/lib/content-types"
+    subgraph "cluster_components" {label="components" "components/intro-modal.tsx" [label=<intro-modal.tsx> tooltip="intro-modal.tsx" URL="components/intro-modal.tsx" fillcolor="#ccffcc"] }
+    subgraph "cluster_components" {label="components" "components/kanban-area.tsx" [label=<kanban-area.tsx> tooltip="kanban-area.tsx" URL="components/kanban-area.tsx" fillcolor="#bbfeff"] }
+    "components/kanban-area.tsx" -> "components/kanban-minimap.tsx"
+    "components/kanban-area.tsx" -> "@/components/tile-card"
+    "components/kanban-area.tsx" -> "@/lib/content-types"
+    "components/kanban-area.tsx" -> "@/lib/utils"
+    subgraph "cluster_components" {label="components" "components/kanban-minimap.tsx" [label=<kanban-minimap.tsx> tooltip="kanban-minimap.tsx" URL="components/kanban-minimap.tsx" fillcolor="#bbfeff"] }
+    subgraph "cluster_components" {label="components" "components/mobile-wall.tsx" [label=<mobile-wall.tsx> tooltip="mobile-wall.tsx" URL="components/mobile-wall.tsx" fillcolor="#ccffcc"] }
+    subgraph "cluster_components" {label="components" "components/project-sidebar.tsx" [label=<project-sidebar.tsx> tooltip="project-sidebar.tsx" URL="components/project-sidebar.tsx" fillcolor="#bbfeff"] }
+    "components/project-sidebar.tsx" -> "@/lib/ai-settings"
+    subgraph "cluster_components" {label="components" "components/status-bar.tsx" [label=<status-bar.tsx> tooltip="status-bar.tsx" URL="components/status-bar.tsx" fillcolor="#bbfeff"] }
+    "components/status-bar.tsx" -> "@/components/about-panel"
+    "components/status-bar.tsx" -> "@/lib/content-types"
+    subgraph "cluster_components" {label="components" "components/tile-card.tsx" [label=<tile-card.tsx> tooltip="tile-card.tsx" URL="components/tile-card.tsx" fillcolor="#bbfeff"] }
+    "components/tile-card.tsx" -> "@/lib/content-types"
+    subgraph "cluster_components" {label="components" "components/tile-index.tsx" [label=<tile-index.tsx> tooltip="tile-index.tsx" URL="components/tile-index.tsx" fillcolor="#bbfeff"] }
+    "components/tile-index.tsx" -> "@/lib/content-types"
+    subgraph "cluster_components" {label="components" "components/tiling-area.tsx" [label=<tiling-area.tsx> tooltip="tiling-area.tsx" URL="components/tiling-area.tsx" fillcolor="#bbfeff"] }
+    "components/tiling-area.tsx" -> "components/tiling-minimap.tsx"
+    "components/tiling-area.tsx" -> "@/components/tile-card"
+    "components/tiling-area.tsx" -> "@/lib/utils"
+    subgraph "cluster_components" {label="components" "components/tiling-minimap.tsx" [label=<tiling-minimap.tsx> tooltip="tiling-minimap.tsx" URL="components/tiling-minimap.tsx" fillcolor="#bbfeff"] }
+    "components/tiling-minimap.tsx" -> "@/lib/content-types"
+    subgraph "cluster_components" {label="components" subgraph "cluster_components/ui" {label="ui" "components/ui/sheet.tsx" [label=<sheet.tsx> tooltip="sheet.tsx" URL="components/ui/sheet.tsx" fillcolor="#bbfeff"] } }
+    "components/ui/sheet.tsx" -> "@/lib/utils"
+    subgraph "cluster_components" {label="components" "components/vim-input.tsx" [label=<vim-input.tsx> tooltip="vim-input.tsx" URL="components/vim-input.tsx" fillcolor="#bbfeff"] }
+    "components/vim-input.tsx" -> "@/lib/utils"
+    subgraph "cluster_lib" {label="lib" "lib/ai-enrich.ts" [label=<ai-enrich.ts> tooltip="ai-enrich.ts" URL="lib/ai-enrich.ts" fillcolor="#ddfeff"] }
+    "lib/ai-enrich.ts" -> "@/lib/ai-settings"
+    "lib/ai-enrich.ts" -> "@/lib/detect-content-type"
+    subgraph "cluster_lib" {label="lib" "lib/ai-ghost.ts" [label=<ai-ghost.ts> tooltip="ai-ghost.ts" URL="lib/ai-ghost.ts" fillcolor="#ddfeff"] }
+    "lib/ai-ghost.ts" -> "@/lib/ai-enrich"
+    "lib/ai-ghost.ts" -> "@/lib/ai-settings"
+    subgraph "cluster_lib" {label="lib" "lib/ai-settings.ts" [label=<ai-settings.ts> tooltip="ai-settings.ts" URL="lib/ai-settings.ts" fillcolor="#ccffcc"] }
+    subgraph "cluster_lib" {label="lib" "lib/content-types.ts" [label=<content-types.ts> tooltip="content-types.ts" URL="lib/content-types.ts" fillcolor="#ccffcc"] }
+    subgraph "cluster_lib" {label="lib" "lib/detect-content-type.ts" [label=<detect-content-type.ts> tooltip="detect-content-type.ts" URL="lib/detect-content-type.ts" fillcolor="#ccffcc"] }
+    subgraph "cluster_lib" {label="lib" "lib/export.ts" [label=<export.ts> tooltip="export.ts" URL="lib/export.ts" fillcolor="#ccffcc"] }
+    subgraph "cluster_lib" {label="lib" "lib/initial-data.ts" [label=<initial-data.ts> tooltip="initial-data.ts" URL="lib/initial-data.ts" fillcolor="#ccffcc"] }
+    subgraph "cluster_lib" {label="lib" "lib/nodepad-format.ts" [label=<nodepad-format.ts> tooltip="nodepad-format.ts" URL="lib/nodepad-format.ts" fillcolor="#ccffcc"] }
+    subgraph "cluster_lib" {label="lib" "lib/utils.ts" [label=<utils.ts> tooltip="utils.ts" URL="lib/utils.ts" fillcolor="#ccffcc"] }
+    "net" [label=<net> tooltip="net" URL="https://nodejs.org/api/net.html" color="grey" fontcolor="grey"]
+    "next.config.mjs" [label=<next.config.mjs> tooltip="next.config.mjs" URL="next.config.mjs" fillcolor="#ccffcc"]
+    "postcss.config.mjs" [label=<postcss.config.mjs> tooltip="postcss.config.mjs" URL="postcss.config.mjs" fillcolor="#ccffcc"]
+    "proxy.ts" [label=<proxy.ts> tooltip="proxy.ts" URL="proxy.ts" fillcolor="#ccffcc"]
+}
