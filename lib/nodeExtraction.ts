@@ -360,7 +360,6 @@ function buildPass1SystemPrompt(): string {
 
 // const model = "openrouter/owl-alpha"
 
-// const apiKey = "REDACTED_OPENROUTER_KEY";
 
 // const baseUrl = "https://openrouter.ai/api/v1";
 
