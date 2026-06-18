@@ -7,11 +7,13 @@ import { motion } from "framer-motion"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { CONTENT_TYPE_CONFIG, type ContentType } from "@/lib/content-types"
+import { FinalGraph } from "@/types/graph-per-block"
 
 export interface TextBlock {
   id: string
   text: string
   timestamp: number
+  graphData?: FinalGraph
   contentType: ContentType
   category?: string
   isEnriching?: boolean
@@ -49,6 +51,8 @@ interface TileCardProps {
   activeWorkspaceId?: string
   onMoveToWorkspace?: (blockId: string, targetWorkspaceId: string) => void
   onCopyToWorkspace?: (blockId: string, targetWorkspaceId: string) => void
+  // onShowGraph: () => void
+  setActiveBlockGraphId: (blockid: string) => void
 }
 
 // Custom Markdown components for styling
@@ -109,6 +113,7 @@ export const TileCard = memo(function TileCard({
   activeWorkspaceId,
   onMoveToWorkspace,
   onCopyToWorkspace,
+  setActiveBlockGraphId
 }: TileCardProps) {
   // In tiling view, collapse is disabled — BSP layout can't redistribute freed space
   const effectiveCollapsed = hideCollapse ? false : isCollapsed
@@ -147,7 +152,8 @@ export const TileCard = memo(function TileCard({
 
   const config = CONTENT_TYPE_CONFIG[block.contentType]
   const Icon = config.icon
-  const accent = config.accentVar
+  // const accent = config.accentVar
+  const accent = "var(--type-entity)"
   const isTask = block.contentType === "task"
 
   // Auto-size + focus for the main text editing textarea
@@ -287,6 +293,11 @@ export const TileCard = memo(function TileCard({
     if (isEditing) { setIsEditing(false); setEditingMinHeight(undefined) }
     if (isEditingAnnotation) { setIsEditingAnnotation(false); setEditingMinHeight(undefined) }
   }, [block.id, onToggleCollapse, isEditing, isEditingAnnotation])
+
+  const onShowGraph = () => {
+    setActiveBlockGraphId(block.id)
+    console.log("🚀 ~ tile-card.tsx:299 ~ onShowGraph ~ setActiveBlockGraphId: ", block.id)
+  }
 
   // Unified render structure
   return (
@@ -755,7 +766,7 @@ export const TileCard = memo(function TileCard({
                 <div className={`flex flex-1 items-start gap-2 overflow-hidden ${isFooterExpanded ? 'flex-wrap' : ''}`}>
                   <div className={`flex items-start gap-2 overflow-hidden ${isFooterExpanded ? 'flex-wrap mb-1' : ''}`}>
                     {/* Category tag — read-only, updated by AI on enrichment */}
-                    <span
+                    {/* <span
                       className="rounded-sm px-2 py-0.5 font-mono text-[10px] font-bold flex items-center gap-1.5 shadow-sm shrink-0"
                       style={{
                         background: `color-mix(in oklch, ${accent} 35%, transparent)`,
@@ -765,9 +776,15 @@ export const TileCard = memo(function TileCard({
                     >
                       <span className="opacity-70">#</span>
                       <span className="truncate max-w-[120px]">{block.category || "no-topic"}</span>
-                    </span>
-
-                    {block.influencedBy && block.influencedBy.length > 0 && (
+                    </span> */}
+                    <button
+                      className="bg-blue-400 text-white border border-blue-700 transition-colors hover:bg-blue-700 rounded-lg px-2 py-0.5 font-mono text-[10px] font-bold flex items-center gap-1.5 shadow-sm shrink-0 cursor-pointer "
+                      onClick={onShowGraph}
+                    >
+                      <span className="truncate max-w-[120px]">{"see-graph"}</span>
+                    </button>
+                    
+                    {/* {block.influencedBy && block.influencedBy.length > 0 && (
                       <div className="group/influences relative">
                         <div
                           className="flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-primary/10 border border-primary/20 cursor-help transition-all hover:bg-primary/20"
@@ -780,7 +797,7 @@ export const TileCard = memo(function TileCard({
                           </span>
                         </div>
 
-                        {/* Hover Tooltip */}
+                        // hover tooltip
                         <div className="absolute bottom-full left-0 mb-2 w-56 p-2 rounded-sm bg-black/90 backdrop-blur-md border border-white/10 shadow-xl opacity-0 translate-y-2 pointer-events-none group-hover/influences:opacity-100 group-hover/influences:translate-y-0 transition-all z-[100]">
                           <h5 className="font-mono text-[8px] font-bold text-muted-foreground uppercase tracking-widest mb-1.5 border-b border-white/5 pb-1">Connected nodes</h5>
                           <div className="flex flex-col gap-1">
@@ -801,7 +818,8 @@ export const TileCard = memo(function TileCard({
                           </div>
                         </div>
                       </div>
-                    )}
+                    )} */}
+                    
                   </div>
                 </div>
 
