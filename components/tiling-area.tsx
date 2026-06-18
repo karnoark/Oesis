@@ -315,14 +315,14 @@ export function TilingArea({
       {pageTrees.length === 0 && !taskBlock && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="flex flex-col items-center gap-8 w-[420px]">
-            <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-foreground/35">spatial research workspace</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-foreground/35">Augment Your Self-Understanding</p>
 
             <div className="flex flex-col gap-5 w-full">
               {([
-                { color: "var(--type-question)", label: "question", text: "Does consciousness require a period of genuine solitude?" },
-                { color: "var(--type-claim)",    label: "claim",    text: "Caffeine improves short-term recall by ~15%" },
-                { color: "var(--type-quote)",    label: "quote",    text: "Attention is the rarest form of generosity — Simone Weil" },
-                { color: "var(--type-task)",     label: "task",     text: "Review papers on distributed consensus" },
+                { color: "var(--type-emotion)",    label: "Emotion",    text: "I'm overwhelmed by how much there is to learn." },
+                { color: "var(--type-belief)",     label: "Belief",     text: "Deep understanding comes from active practice, not passive consumption." },
+                { color: "var(--type-evidence)",   label: "Evidence",   text: "I retain concepts better when I explain them in my own words." },
+                { color: "var(--type-assumption)", label: "Assumption", text: "I must understand everything before I start building." },
               ] as const).map(({ color, label, text }) => (
                 <div key={label} className="flex items-start gap-4">
                   <div className="w-0.5 self-stretch rounded-full shrink-0 mt-0.5" style={{ background: color }} />
@@ -336,7 +336,7 @@ export function TilingArea({
 
 
             <p className="text-[13px] text-white uppercase tracking-[0.15em] whitespace-nowrap">
-              {`type anything · #type to classify · ${mod}K for commands`}
+              {`Paste Your Journal Entry · · ${mod}K for commands`}
             </p>
           </div>
         </div>
