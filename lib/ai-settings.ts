@@ -250,7 +250,7 @@ function loadSettings(): AISettings {
   if (typeof window === "undefined") {
     return { apiKey: "", modelId: DEFAULT_MODEL_ID, webGrounding: false, provider: DEFAULT_PROVIDER, customBaseUrl: "" }
   }
-  try {
+  try { // TODO: Figure out how to incorporate web grounding without it affecting output json schema enforcement
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return { apiKey: "", modelId: DEFAULT_MODEL_ID, webGrounding: false, provider: DEFAULT_PROVIDER, customBaseUrl: "" }
     return { apiKey: "", modelId: DEFAULT_MODEL_ID, webGrounding: false, provider: DEFAULT_PROVIDER, customBaseUrl: "", ...JSON.parse(raw) }

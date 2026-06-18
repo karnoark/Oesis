@@ -1,0 +1,112 @@
+[
+    {
+        "id": "p-welcome",
+        "name": "✨ New Research",
+        "blocks": [
+            {
+                "id": "6zpkjw11",
+                "text": "World is full of unfortunate people. I don’t want to be one of them. I was just thinking about this. people who are happened to be at right place at right time. The paypal mafia, where peter thiel, elon musk, david sacks, and other tech titans happened to be working together go on to create immense value in tech. AI mafia, where ilya sutsavekar, dario amodei, and other AI titans happened to be working together at Google AI facility , go on to create AI juggernauts. web3 mafia, charles hoskinson, vitalik and other pioneers who were working on ethereum in earlier times, go on to create this new web3 industry. You know about Renaissance Technologies? It’s the most successful hedge fund in the history of stock market! and they never ever hired finance majors. They don’t even know about anything of the company they invest it. But if you had invested 1000$ in 1994, It would be 20 Millions dollars now!! You know what’s crazy part, they got so rich that in late 90s they closed this fund for outside investors and only employee could invest in that fund.  Could you imagine that! there’re few job openings are there on their website, I checked. They are paying 200, 000$ for software engineer. just twice the industry standard! I was expecting they would be paying a lot. But they hire lot phd mathematicians. the fund was created by jim simons, who is mathematician. Over the years they developed a computer program that preciently predicts which stock is going to go up and which stock going to fall. They trade 17000 stocks a day. They freaking invented high frequency trading. Initially they only traded commodities and futures. They hired robert mercer and perter brown in the 90s. To help them figure out how to trade equities. By mid 90s their system started trading stocks. and they all got wealthy. 66% of CAGR. That’s a lot. Warren Buffet gives 20%. Warren buffet is supposed to be guy who you should look up to when you enter stock market. But turns out, Renaissance eat buffet at breakfast. Oh my god, they are so secretive. They have one of the stricktest lifetime non disclosure agreement with employees. I think they have had breakthrough in AI long before openai did. Because they basically use the same probability principles… Anyways I was saying that these people like robert mercer, peter brown , patternson who are mathematicians happens to be working at right place, at right time, propelled them so much further in the life. But I am thinking about the collegues of those guy who were oblivous to these opportunities. Imagine you’re such a good mathematicians, working on great research papers in harvard, and you see few mathematicians that weren’t amounted so much and suddenly 20 years later they are billionaires. Would you not consider those guys as fortunate ones? and you would be less fortunate one. But saying you’re less fortunate doesn’t do shit in reality.  These are extreme cases, but there are these numerous pockets of talent that exists in every part of this world. And I know there are numerous pockets of talent in India too.  and I so damn wish that I be part of one of these pockets. I am realizing this fact that the circle around you has so much of disproportinate of an impact on your life. If I find myself in one of those right circle, I would consider myself fortunate. because it will make that big of a difference in my life. thereby I would see other people as unfortunate ones. I don’t want to be a unfortunate one.",
+                "timestamp": 1777891416187,
+                "contentType": "reflection",
+                "isEnriching": false,
+                "category": "self-awareness",
+                "annotation": "This note reflects on the concept of **serendipity** and its role in success, highlighting how being in the right environment can significantly impact one's life trajectory. It underscores the importance of surrounding oneself with influential and innovative circles, as seen in examples like the \"PayPal Mafia\" and Renaissance Technologies. However, it also raises a critical point about the **inequality of opportunity**, suggesting that not everyone has access to these transformative networks, which can lead to feelings of being less fortunate despite one's talents. This tension between luck and meritocracy is a recurring theme in discussions about success and opportunity.",
+                "confidence": null,
+                "influencedBy": [],
+                "isUnrelated": false,
+                "isError": false
+            },
+            {
+                "id": "mwzyfxkx",
+                "text": "how to not be unfortunate one?",
+                "timestamp": 1777891473625,
+                "contentType": "question",
+                "isEnriching": false,
+                "category": "self-improvement",
+                "annotation": "To avoid being unfortunate, consider focusing on building resilience and adaptability. These traits can help you navigate challenges more effectively and turn potential setbacks into opportunities for growth. Additionally, cultivating gratitude and a positive mindset can shift your perspective, making you more aware of the positives in your life rather than dwelling on misfortunes.",
+                "confidence": null,
+                "influencedBy": [
+                    "6zpkjw11"
+                ],
+                "isUnrelated": false,
+                "isError": false
+            },
+            {
+                "id": "ktz2l3yv",
+                "text": "If you can notice the moment to moment consequences of paying attention to things and how you use your attention being consequential. It allows you to, kind of, wisely curate the content of your own consciousness and withdraw your attention from the things, when you are attention on them serves no good purpose. And break the addiction of being unhappy in usual ways. I mean many of us get sort of stuck in the rut of conforming to various patterns of attention. you can just decide to break those habits.",
+                "timestamp": 1777891547470,
+                "contentType": "idea",
+                "isEnriching": false,
+                "category": "mindfulness",
+                "annotation": "The concept of curating the content of your consciousness aligns with the practice of **mindfulness**, which involves being present and aware of where your attention is directed. By consciously choosing where to focus your attention, you can potentially improve your mental well-being and break free from negative thought patterns. This approach suggests that attention is not just passive but an active tool that can be managed to enhance personal happiness and fulfillment.",
+                "confidence": null,
+                "influencedBy": [
+                    "6zpkjw11",
+                    "mwzyfxkx"
+                ],
+                "isUnrelated": false,
+                "isError": false
+            },
+            {
+                "id": "4g1c85jp",
+                "text": "Happiness is such a overloaded term. It has so many interpretations. Lot of people say, don’t chase happiness its fleeting, here they equate happiness to feeling of pleasure. But when they say they want happiness in life, they usually mean it as eudaimonic happiness which comes when we live a life that feels worthwhile. What’s worthwhile? I suppose it means when you imagine yourself in the future looking back at the present moment, if you get this feeling of you’re doing the right thing … I mean would your future self approve your actions … or maybe that’s not the right way to think about it … to be honest,  I don’t know… because I do not think of happiness.. for me the term happiness meant having happy life, as someone going about in life with smiling face … which I know is not possible when you are pursuing difficult goals. So I don’t tend to search for happiness in that sense … but I’m doing all this for betterment of life.. to eventually have a satisfactory life.",
+                "timestamp": 1777891680631,
+                "contentType": "reflection",
+                "isEnriching": false,
+                "category": "philosophy",
+                "annotation": "The distinction between hedonic and eudaimonic happiness is crucial in understanding the pursuit of a meaningful life. Hedonic happiness focuses on pleasure and immediate gratification, while eudaimonic happiness is about living in accordance with one's values and achieving a sense of purpose. This reflection suggests a tension between the pursuit of immediate pleasure and long-term fulfillment, highlighting the complexity of defining what makes life worthwhile. It also touches on the challenge of aligning present actions with future satisfaction, a concept explored in existential and positive psychology.",
+                "confidence": null,
+                "influencedBy": [
+                    "6zpkjw11",
+                    "mwzyfxkx"
+                ],
+                "isUnrelated": false,
+                "isError": false
+            },
+            {
+                "id": "4xjq33k6",
+                "text": "The reason writing has survived 3,000 years isn't just that nothing better existed. It's that the friction of writing is partly the point. Slowing down enough to find words for something is itself a reorganizing act. Any future tool that removes too much friction — that offloads the cognitive work entirely onto the machine — risks becoming another form of avoidance rather than processing. The goal isn't to feel better faster. It's to understand yourself more deeply.",
+                "timestamp": 1777891871781,
+                "contentType": "entity",
+                "isEnriching": false,
+                "category": "writing",
+                "annotation": "This perspective aligns with the 'slow productivity' movement, which argues that deliberate, unhurried work leads to deeper understanding and better outcomes. However, it contrasts with the efficiency-focused tools prevalent in modern workplaces, which prioritize speed over depth. The tension between these approaches reflects broader debates about the value of cognitive labor in the digital age.",
+                "confidence": 1,
+                "influencedBy": [
+                    "ktz2l3yv",
+                    "4g1c85jp"
+                ],
+                "isUnrelated": false,
+                "isError": false
+            }
+        ],
+        "collapsedIds": [],
+        "ghostNotes": [
+            {
+                "id": "ghost-azta5mzo",
+                "text": "The randomness of opportunity exposure demands deliberate attention curation—can mindfulness train you to recognize and seize hidden circles of influence?",
+                "category": "serendipity",
+                "isGenerating": false
+            }
+        ],
+        "lastGhostBlockCount": 5,
+        "lastGhostTimestamp": 1777891877112,
+        "lastGhostTexts": [
+            "The randomness of opportunity exposure demands deliberate attention curation—can mindfulness train you to recognize and seize hidden circles of influence?"
+        ]
+    },
+    {
+        "id": "dbe9pq0c",
+        "name": "Another Space",
+        "blocks": [],
+        "collapsedIds": [],
+        "ghostNotes": []
+    },
+    {
+        "id": "46uj1rly",
+        "name": "wasteful commands",
+        "blocks": [],
+        "collapsedIds": [],
+        "ghostNotes": []
+    }
+]

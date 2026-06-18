@@ -37,8 +37,12 @@ export interface Project {
 }
 
 import { TileIndex } from "@/components/tile-index"
+import { NewGraphArea } from "@/components/new-graph-area"
 
 export default function Page() {
+
+  console.log("Page component: Executing render function")
+
   const [projects, setProjects] = useState<Project[]>([])
   const [activeProjectId, setActiveProjectId] = useState<string>("")
   const [highlightedBlockId, setHighlightedBlockId] = useState<string | null>(null)
@@ -54,6 +58,7 @@ export default function Page() {
   const helpTooltipTimer = useRef<NodeJS.Timeout | null>(null)
   const { settings, updateSettings, resolvedModelId, currentModel, isHydrated } = useAISettings()
   const debounceTimers = useRef<Record<string, Record<string, NodeJS.Timeout>>>({})
+  const [activeBlockGraphId, setActiveBlockGraphId] = useState<string | null>(null)
 
   // ── Undo history ring (max 20 block snapshots per project) ───────────────
   const blockHistoryRef = useRef<Record<string, TextBlock[][]>>({})
@@ -130,6 +135,7 @@ export default function Page() {
 
   // 1. Persistence: Initial Load & Migration
   useEffect(() => {
+    console.log("Page Component: Hydrated on client-side")
     const savedProjects = localStorage.getItem("nodepad-projects")
     const savedActiveId = localStorage.getItem("nodepad-active-project")
     
@@ -563,7 +569,7 @@ export default function Page() {
     (text: string, forcedType?: ContentType) => {
       // Parse inline #type tag  e.g. "#claim The earth is 4.5 billion years old"
       let resolvedText = text
-      let resolvedType = forcedType
+      let resolvedType = forcedType // undefined
 
       if (!resolvedType) {
         const tagMatch = text.match(/^#([a-z]+)\s+(.+)/i)
@@ -887,6 +893,20 @@ export default function Page() {
     setIsCommandKOpen(false)
   }, [clearBlocks, addBlock, activeProjectId])
 
+  const handleSetActiveBlockGraphIdAndSwitchView = useCallback((id: string|null)=>{
+    setActiveBlockGraphId(id)
+    if(id !== null){
+      setViewMode("graph")
+    }
+  },[])
+  
+  const onGraphClose = () => {
+    setActiveBlockGraphId(null)
+    setViewMode("tiling")
+  }
+
+  useEffect(()=>{console.log("state changed, hurray: activeBlockGraphId: ", activeBlockGraphId)}, [activeBlockGraphId])
+
   return (
     <div className="flex h-dvh overflow-hidden bg-background">
       {/* Hidden file input for .nodepad import */}
@@ -900,6 +920,7 @@ export default function Page() {
 
       <ProjectSidebar
         isOpen={isSidebarOpen}
+        // isOpen={true}
         onClose={() => setIsSidebarOpen(false)}
         projects={projects}
         activeProjectId={activeProjectId}
@@ -914,7 +935,7 @@ export default function Page() {
         onSettingsOpened={() => setJumpToSettings(false)}
       />
 
-      <div className="flex flex-1 flex-col overflow-hidden min-w-0">
+      <div className="flex flex-1 flex-col overflow-hidden min-w-0 border border-red-500">
         <StatusBar
           blockCount={blocks.length}
           blocks={blocks}
@@ -979,6 +1000,7 @@ export default function Page() {
                   activeWorkspaceId={activeProjectId}
                   onMoveToWorkspace={moveBlockToWorkspace}
                   onCopyToWorkspace={copyBlockToWorkspace}
+                  setActiveBlockGraphId = {handleSetActiveBlockGraphIdAndSwitchView}
                 />
               ) : viewMode === "kanban" ? (
                 <KanbanArea
@@ -996,23 +1018,26 @@ export default function Page() {
                   collapsedIds={new Set(activeProject.collapsedIds)}
                 />
               ) : (
-                <GraphArea
-                  key={`graph-${activeProjectId}`}
-                  blocks={activeProject.blocks}
-                  ghostNote={ghostNotes[ghostNotes.length - 1]}
-                  projectName={activeProject.name}
-                  onReEnrich={reEnrichBlock}
-                  onChangeType={handleChangeType}
-                  onTogglePin={handleTogglePin}
-                  onEdit={editBlock}
-                  onEditAnnotation={editAnnotation}
-                  highlightedBlockId={highlightedBlockId}
-                  onHighlight={setHighlightedBlockId}
-                  workspaces={workspaceOptions}
-                  activeWorkspaceId={activeProjectId}
-                  onMoveToWorkspace={moveBlockToWorkspace}
-                  onCopyToWorkspace={copyBlockToWorkspace}
-                />
+                // <GraphArea
+                //   key={`graph-${activeProjectId}`}
+                //   blocks={activeProject.blocks}
+                //   ghostNote={ghostNotes[ghostNotes.length - 1]}
+                //   projectName={activeProject.name}
+                //   onReEnrich={reEnrichBlock}
+                //   onChangeType={handleChangeType}
+                //   onTogglePin={handleTogglePin}
+                //   onEdit={editBlock}
+                //   onEditAnnotation={editAnnotation}
+                //   highlightedBlockId={highlightedBlockId}
+                //   onHighlight={setHighlightedBlockId}
+                //   workspaces={workspaceOptions}
+                //   activeWorkspaceId={activeProjectId}
+                //   onMoveToWorkspace={moveBlockToWorkspace}
+                //   onCopyToWorkspace={copyBlockToWorkspace}
+                // />
+                (activeBlockGraphId && 
+                  <NewGraphArea blocks = {activeProject.blocks} activeBlockGraphId = {activeBlockGraphId} onGraphClose = {onGraphClose} />
+                )
               )
             ) : (
               <div className="h-full w-full" />
@@ -1022,6 +1047,7 @@ export default function Page() {
           <GhostPanel
             ghostNotes={ghostNotes}
             isOpen={isGhostPanelOpen}
+            // isOpen={true}
             onClose={() => setIsGhostPanelOpen(false)}
             onClaim={claimGhostNote}
             onDismiss={dismissGhostNote}
@@ -1059,6 +1085,7 @@ export default function Page() {
         highlightedId={highlightedBlockId}
         onClose={() => setIsIndexOpen(false)}
         isOpen={isIndexOpen}
+        // isOpen={true}
         viewMode={viewMode}
       />
 

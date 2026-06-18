@@ -267,7 +267,7 @@ export async function enrichBlockClient(
   const config = loadAIConfig()
   if (!config) throw new Error("No API key configured")
 
-  const detectedType = detectContentType(text)
+  const detectedType = detectContentType(text)  // ! redundant, it is already evaluated in the addBlock() function
   const effectiveType = forcedType || detectedType
   const shouldGround = config.supportsGrounding && TRUTH_DEPENDENT_TYPES.has(effectiveType)
 
