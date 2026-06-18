@@ -12,13 +12,15 @@ import { VimInput } from "@/components/vim-input"
 import { IntroModal } from "@/components/intro-modal"
 import type { TextBlock } from "@/components/tile-card"
 import type { ContentType } from "@/lib/content-types"
-import { INITIAL_PROJECTS } from "@/lib/initial-data"
+import { INITIAL_PROJECTS, mockGraphData } from "@/lib/initial-data"
 import { useAISettings } from "@/lib/ai-settings"
 import { enrichBlockClient } from "@/lib/ai-enrich"
 import { generateGhostClient } from "@/lib/ai-ghost"
 import { exportToMarkdown, downloadMarkdown, copyToClipboard } from "@/lib/export"
 import { downloadNodepadFile, parseNodepadFile, NodepadParseError } from "@/lib/nodepad-format"
 import { detectContentType } from "@/lib/detect-content-type"
+import { TileIndex } from "@/components/tile-index"
+import { NewGraphArea } from "@/components/new-graph-area"
 
 function generateId() {
   return Math.random().toString(36).substring(2, 10)
@@ -36,8 +38,6 @@ export interface Project {
   lastGhostTexts?: string[]
 }
 
-import { TileIndex } from "@/components/tile-index"
-import { NewGraphArea } from "@/components/new-graph-area"
 
 export default function Page() {
 
@@ -1036,7 +1036,18 @@ export default function Page() {
                 //   onCopyToWorkspace={copyBlockToWorkspace}
                 // />
                 (activeBlockGraphId && 
-                  <NewGraphArea blocks = {activeProject.blocks} activeBlockGraphId = {activeBlockGraphId} onGraphClose = {onGraphClose} />
+                  <NewGraphArea
+                  blocks = {activeProject.blocks} 
+                  activeBlockGraphId = {activeBlockGraphId} 
+                  onGraphClose = {onGraphClose}
+                  graphData = {mockGraphData}
+                  projectName = ""
+                  onReEnrich = {() => {}}
+                  onChangeType = {() => {}}
+                  onTogglePin = {() => {}}
+                  onEdit = {() => {}}
+                  onEditAnnotation = {() => {}}
+                  />
                 )
               )
             ) : (
