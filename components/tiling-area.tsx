@@ -56,6 +56,7 @@ interface TilingAreaProps {
   activeWorkspaceId?: string
   onMoveToWorkspace?: (blockId: string, targetWorkspaceId: string) => void
   onCopyToWorkspace?: (blockId: string, targetWorkspaceId: string) => void
+  setActiveBlockGraphId: (blockid: string) => void
 }
 
 export function TilingArea({
@@ -76,6 +77,7 @@ export function TilingArea({
   activeWorkspaceId,
   onMoveToWorkspace,
   onCopyToWorkspace,
+  setActiveBlockGraphId,
 }: TilingAreaProps) {
   const mod = useModKey()
   const scrollContainerRef = useRef<HTMLDivElement>(null)
@@ -176,6 +178,11 @@ export function TilingArea({
     return () => ro.disconnect()
   }, [])
 
+  const onShowGraph = () => {
+    console.log("Graph is shown")
+    //TODO setActiveBlock & setShowGraph
+  }
+
   // 2. Tile Renderer with Width Invariant
   // NOTE: implemented as a plain recursive function (not a React component) so that
   // hoveredConnectionId state changes don't cause React to unmount/remount the tile
@@ -217,6 +224,8 @@ export function TilingArea({
               activeWorkspaceId={activeWorkspaceId}
               onMoveToWorkspace={onMoveToWorkspace}
               onCopyToWorkspace={onCopyToWorkspace}
+              // onShowGraph = {onShowGraph}
+              setActiveBlockGraphId = {setActiveBlockGraphId}
             />
           </div>
         </div>
@@ -268,6 +277,7 @@ export function TilingArea({
               activeWorkspaceId={activeWorkspaceId}
               onMoveToWorkspace={onMoveToWorkspace}
               onCopyToWorkspace={onCopyToWorkspace}
+              setActiveBlockGraphId={setActiveBlockGraphId}
             />
         </div>
       )}
