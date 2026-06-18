@@ -14,7 +14,7 @@ import type { TextBlock } from "@/components/tile-card"
 import type { ContentType } from "@/lib/content-types"
 import { INITIAL_PROJECTS, mockGraphData } from "@/lib/initial-data"
 import { useAISettings } from "@/lib/ai-settings"
-import { enrichBlockClient } from "@/lib/ai-enrich"
+import { newEnrichBlockClient } from "@/lib/ai-enrich"
 import { generateGhostClient } from "@/lib/ai-ghost"
 import { exportToMarkdown, downloadMarkdown, copyToClipboard } from "@/lib/export"
 import { downloadNodepadFile, parseNodepadFile, NodepadParseError } from "@/lib/nodepad-format"
@@ -302,77 +302,211 @@ export default function Page() {
     return result
   }
 
-  const generateGhostNote = useCallback(async (projectId: string) => {
-    const targetProject = projectsRef.current.find(p => p.id === projectId)
+  // const generateGhostNote = useCallback(async (projectId: string) => {
+  //   const targetProject = projectsRef.current.find(p => p.id === projectId)
 
-    if (!targetProject) return
+  //   if (!targetProject) return
 
-    // Require at least 5 enriched blocks
-    const enrichedBlocks = targetProject.blocks.filter(b => !b.isEnriching && b.category)
-    if (enrichedBlocks.length < 5) return
+  //   // Require at least 5 enriched blocks
+  //   const enrichedBlocks = targetProject.blocks.filter(b => !b.isEnriching && b.category)
+  //   if (enrichedBlocks.length < 5) return
 
-    // Cap panel at 5 ghost notes
-    if ((targetProject.ghostNotes || []).length >= 5) return
+  //   // Cap panel at 5 ghost notes
+  //   if ((targetProject.ghostNotes || []).length >= 5) return
 
-    // No concurrent generation for this project
-    if (generatingRef.current.has(projectId)) return
+  //   // No concurrent generation for this project
+  //   if (generatingRef.current.has(projectId)) return
 
-    // Require at least 5 new blocks since last generation
-    const lastCount = targetProject.lastGhostBlockCount || 0
-    if (enrichedBlocks.length < lastCount + 5) return
+  //   // Require at least 5 new blocks since last generation
+  //   const lastCount = targetProject.lastGhostBlockCount || 0
+  //   if (enrichedBlocks.length < lastCount + 5) return
 
-    // Require at least 5 minutes since last generation
-    const lastTime = targetProject.lastGhostTimestamp || 0
-    const fiveMinutes = 5 * 60 * 1000
-    if (Date.now() - lastTime < fiveMinutes) return
+  //   // Require at least 5 minutes since last generation
+  //   const lastTime = targetProject.lastGhostTimestamp || 0
+  //   const fiveMinutes = 5 * 60 * 1000
+  //   if (Date.now() - lastTime < fiveMinutes) return
 
-    // Require at least 2 distinct categories (meaningful diversity)
-    const categories = new Set(enrichedBlocks.map(b => b.category).filter(Boolean))
-    if (categories.size < 2) return
+  //   // Require at least 2 distinct categories (meaningful diversity)
+  //   const categories = new Set(enrichedBlocks.map(b => b.category).filter(Boolean))
+  //   if (categories.size < 2) return
 
-    generatingRef.current.add(projectId)
-    const ghostId = "ghost-" + generateId()
+  //   generatingRef.current.add(projectId)
+  //   const ghostId = "ghost-" + generateId()
 
-    setProjects(prev => prev.map(p => p.id === projectId ? {
-      ...p,
-      ghostNotes: [...(p.ghostNotes || []), { id: ghostId, text: "", category: "thesis", isGenerating: true }],
-      lastGhostBlockCount: enrichedBlocks.length,
-      lastGhostTimestamp: Date.now()
-    } : p))
+  //   setProjects(prev => prev.map(p => p.id === projectId ? {
+  //     ...p,
+  //     ghostNotes: [...(p.ghostNotes || []), { id: ghostId, text: "", category: "thesis", isGenerating: true }],
+  //     lastGhostBlockCount: enrichedBlocks.length,
+  //     lastGhostTimestamp: Date.now()
+  //   } : p))
 
-    try {
-      const curated = buildGhostContext(enrichedBlocks)
-      const context = curated.map(b => ({
-        text: b.text,
-        category: b.category,
-        contentType: b.contentType,
-      }))
+  //   try {
+  //     const curated = buildGhostContext(enrichedBlocks)
+  //     const context = curated.map(b => ({
+  //       text: b.text,
+  //       category: b.category,
+  //       contentType: b.contentType,
+  //     }))
 
-      // Pass the last 5 generated ghost texts so the model can avoid near-duplicates
-      const previousSyntheses = (targetProject.lastGhostTexts || []).slice(-5)
+  //     // Pass the last 5 generated ghost texts so the model can avoid near-duplicates
+  //     const previousSyntheses = (targetProject.lastGhostTexts || []).slice(-5)
 
-      const data = await generateGhostClient(context, previousSyntheses)
-      setProjects(prev => prev.map(p => {
-        if (p.id !== projectId) return p
-        return {
-          ...p,
-          ghostNotes: (p.ghostNotes || []).map(n =>
-            n.id === ghostId ? { ...n, text: data.text, category: data.category, isGenerating: false } : n
-          ),
-          // Accumulate ghost texts for dedup (keep last 10)
-          lastGhostTexts: [...(p.lastGhostTexts || []), data.text].slice(-10),
-        }
-      }))
-    } catch (e) {
-      console.error("Ghost note generation failed", e)
-      setProjects(prev => prev.map(p => p.id === projectId
-        ? { ...p, ghostNotes: (p.ghostNotes || []).filter(n => n.id !== ghostId) }
-        : p
-      ))
-    } finally {
-      generatingRef.current.delete(projectId)
-    }
-  }, [])
+  //     const data = await generateGhostClient(context, previousSyntheses)
+  //     setProjects(prev => prev.map(p => {
+  //       if (p.id !== projectId) return p
+  //       return {
+  //         ...p,
+  //         ghostNotes: (p.ghostNotes || []).map(n =>
+  //           n.id === ghostId ? { ...n, text: data.text, category: data.category, isGenerating: false } : n
+  //         ),
+  //         // Accumulate ghost texts for dedup (keep last 10)
+  //         lastGhostTexts: [...(p.lastGhostTexts || []), data.text].slice(-10),
+  //       }
+  //     }))
+  //   } catch (e) {
+  //     console.error("Ghost note generation failed", e)
+  //     setProjects(prev => prev.map(p => p.id === projectId
+  //       ? { ...p, ghostNotes: (p.ghostNotes || []).filter(n => n.id !== ghostId) }
+  //       : p
+  //     ))
+  //   } finally {
+  //     generatingRef.current.delete(projectId)
+  //   }
+  // }, [])
+
+  // const enrichBlock = useCallback(async (projectId: string, id: string, text: string, category?: string, forcedType?: string) => {
+  //   // Read context directly from the ref — avoids wrapping in setProjects() which
+  //   // React StrictMode double-invokes in development, causing two concurrent
+  //   // enrichment requests and a visible category flicker.
+  //   const targetProject = projectsRef.current.find(p => p.id === projectId)
+  //   if (!targetProject) return
+
+  //   const context = targetProject.blocks
+  //     .filter((b) => b.id !== id && !b.isEnriching)
+  //     .map((b) => ({
+  //       id: b.id,
+  //       text: b.text,
+  //       category: b.category,
+  //       annotation: b.annotation,
+  //     }))
+  //     .slice(-15)
+
+  //   try {
+  //     const data = await enrichBlockClient(
+  //       text,
+  //       context.map(({ id, ...rest }) => ({ id, ...rest })),
+  //       forcedType,
+  //       category,
+  //     )
+
+  //     // Map indices back to stable block IDs — the context array carries
+  //     // the original block IDs so we get exact, rename-proof references.
+  //     const influencedBy = data.influencedByIndices
+  //       ? (data.influencedByIndices as number[])
+  //           .map((idx) => context[idx]?.id)
+  //           .filter(Boolean) as string[]
+  //       : []
+
+  //     setProjects((current: Project[]) => {
+  //       const mergeTargetIdx = data.mergeWithIndex
+  //       const mergeTargetId = mergeTargetIdx !== null && context[mergeTargetIdx] ? context[mergeTargetIdx].id : null
+
+  //       return current.map(proj => {
+  //         if (proj.id !== projectId) return proj
+
+  //         if (mergeTargetId) {
+  //           return {
+  //             ...proj,
+  //             blocks: proj.blocks
+  //               .filter(b => b.id !== id)
+  //               .map(b => b.id === mergeTargetId ? {
+  //                 ...b,
+  //                 text: b.text + "\n\n" + text,
+  //                 contentType: data.contentType,
+  //                 category: data.category,
+  //                 annotation: data.annotation,
+  //                 confidence: data.confidence,
+  //                 influencedBy,
+  //                 isUnrelated: data.isUnrelated,
+  //                 sources: data.sources ?? undefined,
+  //                 isEnriching: false,
+  //                 statusText: undefined,
+  //                 isError: false,
+  //               } : b)
+  //           }
+  //         }
+  //         if (data.contentType === "task") {
+  //           const existingTaskIndex = proj.blocks.findIndex(b => b.contentType === "task" && b.id !== id)
+  //           if (existingTaskIndex !== -1) {
+  //             const existingTask = proj.blocks[existingTaskIndex]
+  //             const newSubTask = {
+  //               id: Math.random().toString(36).substring(2, 9),
+  //               text: text,
+  //               isDone: false,
+  //               timestamp: Date.now()
+  //             }
+  //             return {
+  //               ...proj,
+  //               blocks: proj.blocks
+  //                 .filter(b => b.id !== id)
+  //                 .map(b => b.id === existingTask.id ? {
+  //                   ...b,
+  //                   subTasks: [...(b.subTasks || []), newSubTask],
+  //                   isEnriching: false,
+  //                   statusText: undefined
+  //                 } : b)
+  //             }
+  //           } else {
+  //             return {
+  //               ...proj,
+  //               blocks: proj.blocks.map(b => b.id === id ? {
+  //                 ...b,
+  //                 contentType: "task",
+  //                 category: "Tasks",
+  //                 subTasks: [{
+  //                   id: Math.random().toString(36).substring(2, 9),
+  //                   text: text,
+  //                   isDone: false,
+  //                   timestamp: Date.now()
+  //                 }],
+  //                 isEnriching: false,
+  //                 statusText: undefined,
+  //                 isError: false
+  //               } : b)
+  //             }
+  //           }
+  //         }
+
+  //         return {
+  //           ...proj,
+  //           blocks: proj.blocks.map(b => b.id === id ? {
+  //             ...b,
+  //             contentType: data.contentType,
+  //             category: data.category,
+  //             annotation: data.annotation,
+  //             confidence: data.confidence,
+  //             influencedBy,
+  //             isUnrelated: data.isUnrelated,
+  //             sources: data.sources ?? undefined,
+  //             isEnriching: false,
+  //             statusText: undefined,
+  //             isError: false,
+  //           } : b)
+  //         }
+  //       })
+  //     })
+
+  //     setTimeout(() => generateGhostNote(projectId), 2500)
+  //   } catch (e: any) {
+  //     console.warn(e)
+  //     const isNoKey = e?.message?.includes("No API key") || e?.message?.includes("Invalid or missing API key") || false
+  //     const errorStatus = isNoKey ? "no-api-key" : (e instanceof Error ? e.message : undefined)
+  //     setProjects((current: Project[]) => current.map(proj => proj.id === projectId ? {
+  //       ...proj,
+  //       blocks: proj.blocks.map(b => b.id === id ? { ...b, isEnriching: false, isError: true, statusText: errorStatus } : b)
+  //     } : proj))
+  //   }
+  // }, [generateGhostNote])
 
   const enrichBlock = useCallback(async (projectId: string, id: string, text: string, category?: string, forcedType?: string) => {
     // Read context directly from the ref — avoids wrapping in setProjects() which
@@ -381,122 +515,123 @@ export default function Page() {
     const targetProject = projectsRef.current.find(p => p.id === projectId)
     if (!targetProject) return
 
-    const context = targetProject.blocks
-      .filter((b) => b.id !== id && !b.isEnriching)
-      .map((b) => ({
-        id: b.id,
-        text: b.text,
-        category: b.category,
-        annotation: b.annotation,
-      }))
-      .slice(-15)
+    // const context = targetProject.blocks
+    //   .filter((b) => b.id !== id && !b.isEnriching)
+    //   .map((b) => ({
+    //     id: b.id,
+    //     text: b.text,
+    //     category: b.category,
+    //     annotation: b.annotation,
+    //   }))
+    //   .slice(-15)
 
     try {
-      const data = await enrichBlockClient(
+      const data = await newEnrichBlockClient(
         text,
-        context.map(({ id, ...rest }) => ({ id, ...rest })),
-        forcedType,
-        category,
+        // context.map(({ id, ...rest }) => ({ id, ...rest })),
+        // forcedType,
+        // category,
       )
 
       // Map indices back to stable block IDs — the context array carries
       // the original block IDs so we get exact, rename-proof references.
-      const influencedBy = data.influencedByIndices
-        ? (data.influencedByIndices as number[])
-            .map((idx) => context[idx]?.id)
-            .filter(Boolean) as string[]
-        : []
+      // const influencedBy = data.influencedByIndices
+      //   ? (data.influencedByIndices as number[])
+      //       .map((idx) => context[idx]?.id)
+      //       .filter(Boolean) as string[]
+      //   : []
 
       setProjects((current: Project[]) => {
-        const mergeTargetIdx = data.mergeWithIndex
-        const mergeTargetId = mergeTargetIdx !== null && context[mergeTargetIdx] ? context[mergeTargetIdx].id : null
+        // const mergeTargetIdx = data.mergeWithIndex
+        // const mergeTargetId = mergeTargetIdx !== null && context[mergeTargetIdx] ? context[mergeTargetIdx].id : null
 
         return current.map(proj => {
           if (proj.id !== projectId) return proj
 
-          if (mergeTargetId) {
-            return {
-              ...proj,
-              blocks: proj.blocks
-                .filter(b => b.id !== id)
-                .map(b => b.id === mergeTargetId ? {
-                  ...b,
-                  text: b.text + "\n\n" + text,
-                  contentType: data.contentType,
-                  category: data.category,
-                  annotation: data.annotation,
-                  confidence: data.confidence,
-                  influencedBy,
-                  isUnrelated: data.isUnrelated,
-                  sources: data.sources ?? undefined,
-                  isEnriching: false,
-                  statusText: undefined,
-                  isError: false,
-                } : b)
-            }
-          }
-          if (data.contentType === "task") {
-            const existingTaskIndex = proj.blocks.findIndex(b => b.contentType === "task" && b.id !== id)
-            if (existingTaskIndex !== -1) {
-              const existingTask = proj.blocks[existingTaskIndex]
-              const newSubTask = {
-                id: Math.random().toString(36).substring(2, 9),
-                text: text,
-                isDone: false,
-                timestamp: Date.now()
-              }
-              return {
-                ...proj,
-                blocks: proj.blocks
-                  .filter(b => b.id !== id)
-                  .map(b => b.id === existingTask.id ? {
-                    ...b,
-                    subTasks: [...(b.subTasks || []), newSubTask],
-                    isEnriching: false,
-                    statusText: undefined
-                  } : b)
-              }
-            } else {
-              return {
-                ...proj,
-                blocks: proj.blocks.map(b => b.id === id ? {
-                  ...b,
-                  contentType: "task",
-                  category: "Tasks",
-                  subTasks: [{
-                    id: Math.random().toString(36).substring(2, 9),
-                    text: text,
-                    isDone: false,
-                    timestamp: Date.now()
-                  }],
-                  isEnriching: false,
-                  statusText: undefined,
-                  isError: false
-                } : b)
-              }
-            }
-          }
+          // if (mergeTargetId) {
+          //   return {
+          //     ...proj,
+          //     blocks: proj.blocks
+          //       .filter(b => b.id !== id)
+          //       .map(b => b.id === mergeTargetId ? {
+          //         ...b,
+          //         text: b.text + "\n\n" + text,
+          //         contentType: data.contentType,
+          //         category: data.category,
+          //         annotation: data.annotation,
+          //         confidence: data.confidence,
+          //         influencedBy,
+          //         isUnrelated: data.isUnrelated,
+          //         sources: data.sources ?? undefined,
+          //         isEnriching: false,
+          //         statusText: undefined,
+          //         isError: false,
+          //       } : b)
+          //   }
+          // }
+          // if (data.contentType === "task") {
+          //   const existingTaskIndex = proj.blocks.findIndex(b => b.contentType === "task" && b.id !== id)
+          //   if (existingTaskIndex !== -1) {
+          //     const existingTask = proj.blocks[existingTaskIndex]
+          //     const newSubTask = {
+          //       id: Math.random().toString(36).substring(2, 9),
+          //       text: text,
+          //       isDone: false,
+          //       timestamp: Date.now()
+          //     }
+          //     return {
+          //       ...proj,
+          //       blocks: proj.blocks
+          //         .filter(b => b.id !== id)
+          //         .map(b => b.id === existingTask.id ? {
+          //           ...b,
+          //           subTasks: [...(b.subTasks || []), newSubTask],
+          //           isEnriching: false,
+          //           statusText: undefined
+          //         } : b)
+          //     }
+          //   } else {
+          //     return {
+          //       ...proj,
+          //       blocks: proj.blocks.map(b => b.id === id ? {
+          //         ...b,
+          //         contentType: "task",
+          //         category: "Tasks",
+          //         subTasks: [{
+          //           id: Math.random().toString(36).substring(2, 9),
+          //           text: text,
+          //           isDone: false,
+          //           timestamp: Date.now()
+          //         }],
+          //         isEnriching: false,
+          //         statusText: undefined,
+          //         isError: false
+          //       } : b)
+          //     }
+          //   }
+          // }
 
           return {
             ...proj,
             blocks: proj.blocks.map(b => b.id === id ? {
               ...b,
-              contentType: data.contentType,
-              category: data.category,
-              annotation: data.annotation,
-              confidence: data.confidence,
-              influencedBy,
-              isUnrelated: data.isUnrelated,
-              sources: data.sources ?? undefined,
+              // contentType: data.contentType,
+              // category: data.category,
+              // annotation: data.annotation,
+              // confidence: data.confidence,
+              // influencedBy,
+              // isUnrelated: data.isUnrelated,
+              // sources: data.sources ?? undefined,
               isEnriching: false,
-              statusText: undefined,
-              isError: false,
+              graphData: data,
+              // statusText: undefined,
+              // isError: false,
             } : b)
           }
         })
       })
 
-      setTimeout(() => generateGhostNote(projectId), 2500)
+      // setTimeout(() => generateGhostNote(projectId), 2500)
     } catch (e: any) {
       console.warn(e)
       const isNoKey = e?.message?.includes("No API key") || e?.message?.includes("Invalid or missing API key") || false
@@ -506,7 +641,7 @@ export default function Page() {
         blocks: proj.blocks.map(b => b.id === id ? { ...b, isEnriching: false, isError: true, statusText: errorStatus } : b)
       } : proj))
     }
-  }, [generateGhostNote])
+  }, [])
 
   const claimGhostNote = useCallback((id: string) => {
     const note = (activeProject?.ghostNotes || []).find(n => n.id === id)

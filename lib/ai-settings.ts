@@ -295,10 +295,10 @@ export function getProviderHeaders(config: AIConfig): Record<string, string> {
     "Content-Type": "application/json",
     "Authorization": `Bearer ${config.apiKey}`,
   }
-  if (config.provider === "openrouter") {
-    base["HTTP-Referer"] = "https://nodepad.space"
-    base["X-Title"] = "nodepad"
-  }
+  // if (config.provider === "openrouter") {
+  //   base["HTTP-Referer"] = "https://nodepad.space"
+  //   base["X-Title"] = "nodepad"
+  // }
   return base
 }
 
