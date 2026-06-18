@@ -153,7 +153,7 @@ export const TileCard = memo(function TileCard({
   const config = CONTENT_TYPE_CONFIG[block.contentType]
   const Icon = config.icon
   // const accent = config.accentVar
-  const accent = "var(--type-entity)"
+  const accent = "var(--chart-3)"
   const isTask = block.contentType === "task"
 
   // Auto-size + focus for the main text editing textarea
@@ -824,14 +824,14 @@ export const TileCard = memo(function TileCard({
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  {block.influencedBy && block.influencedBy.length > 1 && (
+                  {/* {block.influencedBy && block.influencedBy.length > 1 && (
                     <button
                       onClick={() => setIsFooterExpanded(!isFooterExpanded)}
                       className={`rounded-sm p-1 transition-all ${isFooterExpanded ? 'bg-primary/20 text-primary' : 'text-muted-foreground/40 hover:text-muted-foreground/60'}`}
                     >
                       {isFooterExpanded ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3 rotate-[-90deg]" />}
                     </button>
-                  )}
+                  )} */}
                   
                   <div className={`flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-secondary/30 border border-border/20 transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-20"}`}>
                     <span className="font-mono text-[8px] text-muted-foreground/50 uppercase tracking-[0.1em]">Node ID:</span>
