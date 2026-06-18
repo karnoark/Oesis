@@ -369,13 +369,13 @@ export function VimInput({ onSubmit, onCommand, isCommandKOpen, setIsCommandKOpe
 
             <div className="h-4 w-px bg-white/10" />
 
-            <div className="flex items-center gap-2">
+            {/* <div className="flex items-center gap-2">
               <kbd className="flex h-5 items-center rounded border border-white/10 bg-white/5 px-1.5 font-mono text-[9px] text-white/60">
                 <span className="text-[11px] mr-1">⌘</span>
                 <span>K</span>
               </kbd>
               <span className="text-[9px] font-mono font-bold text-white/55 uppercase tracking-tighter">Commands</span>
-            </div>
+            </div> */}
 
             <div className="h-4 w-px bg-white/20" />
 

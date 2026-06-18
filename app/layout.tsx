@@ -13,24 +13,24 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
-  title: 'nodepad',
-  description: 'A spatial research tool where AI augments your thinking — not replaces it.',
+  title: 'oesis',
+  description: 'A tool where AI augments your thinking — not replaces it.',
   icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    icon: [{ url: '/oesis-logo.svg', type: 'image/svg+xml' }],
     apple: '/apple-icon.png',
   },
   openGraph: {
-    title: 'nodepad',
-    description: 'A spatial research tool where AI augments your thinking — not replaces it.',
-    url: 'https://nodepad.space',
-    siteName: 'nodepad',
+    title: 'oesis',
+    description: 'A tool where AI augments your thinking — not replaces it.',
+    url: 'https://oesis.space',
+    siteName: 'oesis',
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'nodepad',
-    description: 'A spatial research tool where AI augments your thinking — not replaces it.',
+    title: 'oesis',
+    description: 'A tool where AI augments your thinking — not replaces it.',
   },
 }
 
@@ -46,11 +46,11 @@ export default function RootLayout({
         {children}
         {/* Umami analytics — nodepad.space only. Remove or replace with your
             own data-website-id if self-hosting. Safe to delete entirely. */}
-        <Script
+        {/* <Script
           src="https://cloud.umami.is/script.js"
           data-website-id="334833bb-9911-4ddb-b3f2-6df25795cd0e"
           strategy="afterInteractive"
-        />
+        /> */}
       </body>
     </html>
   )
