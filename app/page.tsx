@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, useRef, useMemo } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { TilingArea } from "@/components/tiling-area"
-import { KanbanArea } from "@/components/kanban-area"
+// import { KanbanArea } from "@/components/kanban-area"
 import { GraphArea } from "@/components/graph-area"
 import { ProjectSidebar } from "@/components/project-sidebar"
 import { StatusBar } from "@/components/status-bar"
@@ -1055,7 +1055,7 @@ export default function Page() {
 
       <ProjectSidebar
         isOpen={isSidebarOpen}
-        // isOpen={true}
+        // isOpen={false}
         onClose={() => setIsSidebarOpen(false)}
         projects={projects}
         activeProjectId={activeProjectId}
@@ -1070,11 +1070,12 @@ export default function Page() {
         onSettingsOpened={() => setJumpToSettings(false)}
       />
 
-      <div className="flex flex-1 flex-col overflow-hidden min-w-0 border border-red-500">
+      <div className="flex flex-1 flex-col overflow-hidden min-w-0">
         <StatusBar
           blockCount={blocks.length}
           blocks={blocks}
           isSidebarOpen={isSidebarOpen}
+          // isSidebarOpen={false}
           isIndexOpen={isIndexOpen}
           isGhostPanelOpen={isGhostPanelOpen}
           ghostNoteCount={ghostNotes.filter(n => !n.isGenerating).length}
@@ -1175,10 +1176,10 @@ export default function Page() {
                   blocks = {activeProject.blocks} 
                   activeBlockGraphId = {activeBlockGraphId} 
                   onGraphClose = {onGraphClose}
-                  graphData = {mockGraphData}
+                  mockGraphData = {mockGraphData}
                   projectName = ""
                   onReEnrich = {() => {}}
-                  onChangeType = {() => {}}
+                  // onChangeType = {() => {}}
                   onTogglePin = {() => {}}
                   onEdit = {() => {}}
                   onEditAnnotation = {() => {}}
@@ -1236,7 +1237,7 @@ export default function Page() {
       />
 
       {/* First-visit intro video modal */}
-      <IntroModal open={isIntroOpen} onClose={handleIntroClose} />
+      {/* <IntroModal open={isIntroOpen} onClose={handleIntroClose} /> */}
     </div>
   )
 }
