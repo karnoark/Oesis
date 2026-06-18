@@ -468,7 +468,7 @@ export const TileCard = memo(function TileCard({
             </button>
           )}
           {/* Change-type button — portal dropdown, clear of tile overflow:hidden */}
-          {onChangeType && !effectiveCollapsed && (
+          {/* {onChangeType && !effectiveCollapsed && (
             <button
               ref={typeChangeButtonRef}
               onClick={e => {
@@ -483,7 +483,7 @@ export const TileCard = memo(function TileCard({
             >
               <Tag className="h-2.5 w-2.5" />
             </button>
-          )}
+          )} */}
           <button
             onClick={(e) => {
               e.stopPropagation()
@@ -498,7 +498,7 @@ export const TileCard = memo(function TileCard({
       </div>
 
       {/* Type picker — rendered via portal so it escapes tile overflow:hidden */}
-      {isTypePickerOpen && pickerRect && onChangeType && isMounted && createPortal(
+      {/* {isTypePickerOpen && pickerRect && onChangeType && isMounted && createPortal(
         <div
           ref={typePickerDropdownRef}
           className="rounded-md border border-border bg-card shadow-xl"
@@ -542,7 +542,7 @@ export const TileCard = memo(function TileCard({
           </div>
         </div>,
         document.body
-      )}
+      )} */}
 
       {/* Move/Copy menu — rendered via portal so it escapes tile overflow:hidden */}
       {isMoveMenuOpen && moveMenuRect && workspaces && onMoveToWorkspace && onCopyToWorkspace && isMounted && createPortal(

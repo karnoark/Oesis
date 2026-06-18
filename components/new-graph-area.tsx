@@ -60,7 +60,7 @@ interface SimLink extends d3.SimulationLinkDatum<SimNodeMod> {
 
 interface NewGraphAreaProps {
   blocks: TextBlock[];
-  graphData: FinalGraph;
+  mockGraphData: FinalGraph;
   ghostNote?: { id: string; text: string; category: string; isGenerating: boolean }
   projectName: string
   onReEnrich:       (id: string) => void
@@ -110,12 +110,15 @@ const R_SYNTH = 34
 // }
 
 function calcDegreesMod(
-  graphData: FinalGraph,
+  graphData: FinalGraph | undefined,
   // ghostNote?: GraphAreaProps["ghostNote"],
 ): Map<string, number> {
   const deg = new Map<string, number>()
   // const ensure = (id: string) => { if (!deg.has(id)) deg.set(id, 0) }
 
+  if(!graphData){
+    return deg
+  }
   // Add all nodes to the map with a degree of 0
   for (const node of graphData.nodes){
     deg.set(node.id, 0)
@@ -238,7 +241,7 @@ function radialTarget(degree: number, maxDeg: number, outerR: number): number {
 
 function buildGraphMod(
   // blocks: TextBlock[],
-  graphData: FinalGraph,
+  graphData: FinalGraph | undefined,
   ghostNote: NewGraphAreaProps["ghostNote"],
   cx: number,
   cy: number,
@@ -247,11 +250,16 @@ function buildGraphMod(
   maxDeg: number,
   outerR: number,
 ): { nodes: SimNodeMod[]; links: SimLink[] } {
+  const nodes: SimNodeMod[] = []
+  const links: SimLink[] = []
+
+  if(!graphData){
+    return {nodes, links}
+  }
+
   const existMap = new Map(existing.map(n => [n.id, n]))
   // const blockSet  = new Set(blocks.map(b => b.id))
   // const extractedNodeIdsSet = new Set(graphData.nodes.map(extractedNode => extractedNode.id))
-  const nodes: SimNodeMod[] = []
-  const links: SimLink[] = []
   // const edgeSet = new Set<string>()
 
   // ── Block nodes ──────────────────────────────────────────────────────────
@@ -304,8 +312,8 @@ function arcPath(sx: number, sy: number, tx: number, ty: number, cx: number, cy:
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function NewGraphArea({
-  // blocks,
-  graphData,
+  blocks,
+  mockGraphData,
   ghostNote,
   projectName,
   onReEnrich,
@@ -316,8 +324,27 @@ export function NewGraphArea({
   highlightedBlockId,
   onHighlight,
 //   toggleGraph
+  activeBlockGraphId,  
   onGraphClose
 }: NewGraphAreaProps) {
+  const activeBlock = blocks.find(b => b.id === activeBlockGraphId)
+  if(!activeBlock?.graphData){
+    return(
+        <div className='w-full h-full flex flex-col items-center justify-center bg-background text-foreground'>
+        <span className='text-2xl font-semibold mb-4'>No Graph Data Available</span>
+        <p className='text-muted-foreground'>
+          Please select a block with associated graph data or generate one.
+        </p>
+        <button
+          onClick={onGraphClose}
+          className="mt-8 p-3 rounded-lg bg-blue-500 hover:bg-blue-600 text-white font-medium shadow-md transition-colors"
+        >
+          Close Graph
+        </button>
+      </div>
+    )
+  }
+  const graphData = activeBlock?.graphData
   // const mod = useModKey()
   const containerRef = React.useRef<HTMLDivElement>(null)
   const svgRef       = React.useRef<SVGSVGElement>(null)
@@ -373,6 +400,7 @@ export function NewGraphArea({
 
   // ── Rebuild graph when data changes ─────────────────────────────────────
   React.useEffect(() => {
+    if(!graphData) return
     const sim = simRef.current
     if (!sim) return
     const { w, h } = dimsRef.current
@@ -412,7 +440,7 @@ export function NewGraphArea({
 
     const isNew = graphData.nodes.length > prevExtractedNodesCount
     sim.alpha(isNew ? 0.45 : 0.20).restart()
-  }, [graphData.nodes, ghostNote]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [graphData?.nodes, ghostNote]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const influencedByMap = React.useMemo(() => calcInfluencedBy(graphData), [graphData])
 
@@ -542,7 +570,8 @@ export function NewGraphArea({
       {/* ── Graph canvas ─────────────────────────────────────────────────── */}
       <div
         ref={containerRef}
-        style={{ width: selectedId ? "70%" : "100%" }}
+        // style={{ width: selectedId ? "70%" : "100%" }}
+        style={{ width: "100%" }}
         className="relative h-full transition-all duration-300 overflow-hidden"
       >
         {/* {blocks.length === 0 && ( */}
@@ -932,9 +961,9 @@ export function NewGraphArea({
       </div>
 
       {/* ── Detail panel (30%) ─────────────────────────────────────────────── */}
-      {selectedId && (
+      {/* {selectedId && (
         <div className="h-full overflow-hidden transition-all duration-300" style={{ width: "30%" }}>
-          {/* <GraphDetailPanel
+          <GraphDetailPanel
             block={selectedBlock}
             allBlocks={blocks}
             onClose={() => setSelectedId(null)}
@@ -944,10 +973,10 @@ export function NewGraphArea({
             onTogglePin={onTogglePin}
             onEdit={onEdit}
             onEditAnnotation={onEditAnnotation}
-          /> */}
+          />
           <div className="bg-background" >Graph Details Panels was supposed to appear here!!!!</div>
         </div>
-      )}
+      )} */}
     </div>
   )
 }
