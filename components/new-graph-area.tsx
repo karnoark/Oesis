@@ -693,7 +693,7 @@ export function NewGraphArea({
 
                 // Short label: first 4 words, truncated at 22 chars
                 const labelWords = (node.extractedNode?.label ?? "").split(/\s+/).slice(0, 4).join(" ")
-                const label = labelWords.length > 22 ? labelWords.slice(0, 22) + "…" : labelWords
+                const label = labelWords.length > 50 ? labelWords.slice(0, 22) + "…" : labelWords
 
                 return (
                   <g
@@ -809,6 +809,19 @@ export function NewGraphArea({
                       </foreignObject>
                     )}
 
+                    {/* Replaced: Main circle and Icon */}
+                    {/* <text
+                        textAnchor="middle"
+                        dominantBaseline="central"
+                        fontSize={Math.max(10, r * 0.4)} // adjust font size based on radius
+                        // fill={accent}
+                        fill="white"
+                        fontWeight = {isSelected ? "bold" : "normal"}
+                        style={{ pointerEvents: "none", userSelect: "none"}}
+                    >
+                        {label}
+                    </text> */}
+
                     {/* Synthesis glyph */}
                     {node.isSynthesis && (
                       <text
@@ -847,7 +860,7 @@ export function NewGraphArea({
           if (!node) return null
           const text = node.isSynthesis
             ? (node.synthesisText ?? "Synthesis")
-            : (node.extractedNode?.label ?? "")
+            : (node.extractedNode?.description ?? "")
           const config = node.extractedNode ? NODE_TYPE_CONFIG[node.extractedNode.type] : null
           const accent = config?.accentVar ?? "var(--type-thesis)"
           const tipX = Math.min(tooltip.x + 14, (selectedId ? dims.w * 0.7 : dims.w) - 300)
