@@ -5,11 +5,12 @@ export function MobileWall() {
     <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background px-8 text-center md:hidden" style={{ paddingBottom: "15vh" }}>
       {/* Logo */}
       <div className="mb-8 flex items-center gap-2.5">
-        <div className="flex items-center gap-1">
-          <span className="h-3.5 w-3.5 rounded-sm bg-[#3ecf6e]" />
-          <span className="h-3.5 w-3.5 rounded-sm bg-[#3ecf6e] opacity-60" />
-          <span className="h-3.5 w-3.5 rounded-sm bg-[#3ecf6e] opacity-30" />
-        </div>
+        <div className="relative h-5 w-5">
+              <div className="absolute inset-0 rounded-full border-primary/70" />
+              <div className="absolute top-1 left-1 h-1.5 w-1.5 rounded-full bg-primary" />
+              <div className="absolute right-1 top-1 h-1 w-1 rounded-full bg-primary/50" />
+              <div className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary/30" />
+            </div>
         <span className="font-mono text-sm font-semibold tracking-tight text-foreground">
           oesis
         </span>
