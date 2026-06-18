@@ -3,6 +3,9 @@
 import { detectContentType } from "@/lib/detect-content-type"
 import { loadAIConfig, getBaseUrl, getProviderHeaders, getModelsForProvider } from "@/lib/ai-settings"
 import type { ContentType } from "@/lib/content-types"
+import { extractNodes } from "./nodeExtraction"
+import { extractEdges } from "./edgeExtraction"
+import { FinalGraph } from "@/types/graph-per-block"
 
 // ── Provider error parser ─────────────────────────────────────────────────────
 
@@ -425,4 +428,205 @@ You have live web access. For this note type, include 1–2 real source citation
   if (sources.length > 0) result.sources = sources
 
   return result
+}
+
+
+
+export async function newEnrichBlockClient(
+  text: string,
+): Promise<FinalGraph> {
+  // const config = loadAIConfig()
+  // if (!config) throw new Error("No API key configured")
+
+  // const detectedType = detectContentType(text)  // ! redundant, it is already evaluated in the addBlock() function
+  // const effectiveType = forcedType || detectedType
+  // const shouldGround = config.supportsGrounding && TRUTH_DEPENDENT_TYPES.has(effectiveType)
+
+  // let model = config.modelId
+  let webSearchOptions: Record<string, unknown> | undefined
+  // if (shouldGround) {
+  //   if (config.provider === "openrouter") {
+  //     if (!model.endsWith(":online")) model = `${model}:online`
+  //   } else if (config.provider === "openai") {
+  //     const modelDef = getModelsForProvider("openai").find(m => m.id === config.modelId)
+  //     if (modelDef?.groundingModelId) model = modelDef.groundingModelId
+  //     webSearchOptions = {}
+  //   }
+  // }
+
+  // const supportsJsonSchema = config.provider === "openrouter" || config.provider === "openai"
+  // gpt-*-search-preview models have known issues with strict json_schema + web_search_options;
+  // fall back to json_object mode (guaranteed valid JSON, no schema enforcement)
+  // const useStrictSchema = supportsJsonSchema && !webSearchOptions
+
+  // const groundingNote = shouldGround
+//     ? `\n\n## Source Citations (grounded search active)
+// You have live web access. For this note type, include 1–2 real source citations by name, publication, and year. Do NOT generate URLs — reference by title and author only (e.g. "Per *Science*, 2023, Doe et al."). Only cite sources you have actually retrieved.`
+//     : ""
+
+  // Inject an explicit JSON instruction whenever we fall back to json_object mode.
+  // OpenAI requires the word "json" to appear in the messages when using
+  // response_format: json_object — this covers both non-schema providers AND
+  // the grounded OpenAI path where search-preview models can't use json_schema.
+  // const schemaHint = !useStrictSchema
+  //   ? `\n\n## Output Format — CRITICAL\nYou MUST respond with a single JSON object (no markdown, no explanation). Schema:\n${JSON.stringify(JSON_SCHEMA.schema, null, 2)}`
+  //   : ""
+
+  // const systemPrompt = SYSTEM_PROMPT + groundingNote + schemaHint
+
+  // const categoryContext = category
+  //   ? `\n\nThe user has assigned this note the category "${category}".`
+  //   : ""
+
+  // const forcedTypeContext = forcedType
+  //   ? `\n\nCRITICAL: The user has explicitly identified this note as a "${forcedType}".`
+  //   : ""
+
+  // const globalContext = context.length > 0
+  //   ? `\n\n## Global Page Context\n${context.map((c, i) =>
+  //       `<note index="${i}" category="${(c.category || 'general').replace(/"/g, '')}">${c.text.substring(0, 100).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</note>`
+  //     ).join('\n')}`
+  //   : ""
+
+  // URL prefetch (reference type only) — still server-assisted for CORS bypass
+  // let urlContext = ""
+  // const isUrl = /^https?:\/\//i.test(text.trim())
+  // if (effectiveType === "reference" && isUrl) {
+  //   const meta = await fetchUrlMetaViaServer(text.trim())
+  //   if (meta === null) {
+  //     urlContext = "\n\n<url_fetch_result status=\"error\">Could not reach the URL — network error or timeout. Annotate based on the URL structure alone.</url_fetch_result>"
+  //   } else if (meta.statusCode === 404) {
+  //     urlContext = "\n\n<url_fetch_result status=\"404\">Page not found (404). Note this in the annotation.</url_fetch_result>"
+  //   } else if (meta.statusCode >= 400) {
+  //     urlContext = `\n\n<url_fetch_result status="${meta.statusCode}">URL returned an error (${meta.statusCode}). Annotate based on the URL alone.</url_fetch_result>`
+  //   } else {
+  //     const parts = [
+  //       meta.title       ? `Title: ${meta.title}` : "",
+  //       meta.description ? `Description: ${meta.description}` : "",
+  //       meta.excerpt     ? `Content excerpt: ${meta.excerpt}` : "",
+  //     ].filter(Boolean).join("\n")
+  //     urlContext = parts
+  //       ? `\n\n<url_fetch_result status="ok">\n${parts}\n</url_fetch_result>`
+  //       : "\n\n<url_fetch_result status=\"ok\">Page loaded but no readable content found.</url_fetch_result>"
+  //   }
+  // }
+
+
+  // const userMessage = `${langDirective}<note_to_enrich>${safeText}</note_to_enrich>${urlContext}${categoryContext}${forcedTypeContext}${globalContext}`
+
+  // Cap output tokens: prevents OpenRouter from using a high provider default
+  // (e.g. 16384) that exceeds low-credit/free-tier balances and triggers 402.
+  // Enrichment JSON is compact — annotation ~120 words plus fields fits in 1200.
+  // const MAX_ENRICH_OUTPUT_TOKENS = 1200
+
+  // const baseUrl = getBaseUrl(config)
+  // const response = await fetch(`${baseUrl}/chat/completions`, {
+  //   method: "POST",
+  //   headers: getProviderHeaders(config),
+  //   body: JSON.stringify({
+  //     model,
+  //     max_tokens: MAX_ENRICH_OUTPUT_TOKENS,
+  //     messages: [
+  //       { role: "system", content: systemPrompt },
+  //       { role: "user",   content: userMessage },
+  //     ],
+  //     // OpenAI search-preview models reject both response_format AND temperature;
+  //     // when web_search_options is present, omit both and rely on the schemaHint
+  //     // in the system prompt to get structured JSON output.
+  //     ...(webSearchOptions === undefined
+  //       ? {
+  //           response_format: useStrictSchema
+  //             ? { type: "json_schema", json_schema: JSON_SCHEMA }
+  //             : { type: "json_object" },
+  //           temperature: 0.1,
+  //         }
+  //       : { web_search_options: webSearchOptions }),
+  //   }),
+  // })
+
+  // if (!response.ok) {
+  //   throw new Error(await parseProviderError(response))
+  // }
+
+  // let data: Record<string, unknown>
+  // try {
+  //   data = await response.json()
+  // } catch {
+  //   throw new Error(
+  //     `AI enrich error (${config.provider}): response was not valid JSON. The provider may have timed out or returned a truncated response.`
+  //   )
+  // }
+
+  // const content = (data.choices as Array<{ message?: { content?: string } }>)?.[0]?.message?.content
+  // if (!content) throw new Error("No content in AI response")
+
+  // const result = parseEnrichResult(content)
+  // if (!result) {
+  //   const finishReason = (data.choices as Array<{ finish_reason?: string }>)?.[0]?.finish_reason
+  //   throw new Error(
+  //     `AI returned unparseable JSON.${finishReason ? ` Finish reason: ${finishReason}.` : ""} Raw: ${content.substring(0, 200)}`
+  //   )
+  // }
+  // if (result.confidence != null) {
+  //   result.confidence = Math.min(100, Math.max(0, Math.round(result.confidence)))
+  // }
+
+  // Extract clickable source links from response annotations.
+  // Both OpenRouter :online and OpenAI search-preview return citations as
+  // annotations on the message object — not inside the JSON content itself.
+  // const annotations: Array<{ type: string; url_citation?: { url: string; title?: string } }> =
+  //   ((data.choices as Array<{ message?: { annotations?: unknown[] } }>)?.[0]?.message?.annotations ?? []) as Array<{ type: string; url_citation?: { url: string; title?: string } }>
+  // const seen = new Set<string>()
+  // const sources = annotations
+  //   .filter(a => a.type === "url_citation" && a.url_citation?.url)
+  //   .map(a => {
+  //     const { url, title } = a.url_citation!
+  //     let siteName = ""
+  //     try { siteName = new URL(url).hostname.replace(/^www\./, "") } catch { /* ignore */ }
+  //     return { url, title: title || siteName, siteName }
+  //   })
+  //   .filter(s => {
+  //     if (seen.has(s.url)) return false
+  //     seen.add(s.url)
+  //     return true
+  //   })
+
+  // if (sources.length > 0) result.sources = sources
+
+  // return result
+
+  const safeText = text.replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  const language = detectScript(text)
+  const langDirective = `[RESPOND IN: ${language}]\n`
+  console.log("ai-call.ts loaded")
+  const userMessage = `<note_to_enrich>${safeText}</note_to_enrich>`
+
+  const pass1Response = await extractNodes(safeText)
+
+  const pass2Response = await extractEdges(pass1Response.nodes)
+
+  if (pass2Response.edgesStatus === "failed") {
+      console.warn("Edge extraction failed; producing node-only graph (edgesStatus=failed)");
+  } else {
+      console.info("Edge extraction complete", { edgeCount: pass2Response.edges.length });
+  }
+
+  // ---- Assemble final graph ----
+    const graph: FinalGraph = {
+      title: pass1Response.meta.title,
+      summary: pass1Response.meta.summary,
+      dominantTheme: pass1Response.meta.dominantTheme,
+      // centralNodeIds: dedupResult.centralNodeIds,
+      nodes: pass1Response.nodes,
+      edges: pass2Response.edges,
+      edgesStatus: pass2Response.edgesStatus,
+    };
+
+  //   localStorage.setItem(
+  //     'graph-data', JSON.stringify(graph)
+  //   )
+
+  // return pass2Response
+  // return pass1Response
+  return graph
 }
