@@ -1,7 +1,7 @@
 /**
- * .nodepad file format — full-fidelity project serialisation.
+ * .oesis file format — full-fidelity project serialisation.
  *
- * A .nodepad file is a JSON object with a version field so future schema
+ * An .oesis file is a JSON object with a version field so future schema
  * changes can be handled gracefully. The file contains the complete project
  * state: blocks (with all AI annotations, connections, confidence scores,
  * sub-tasks), collapsed IDs, ghost notes history, and enough context for
@@ -13,11 +13,11 @@
 
 import type { ContentType } from "./content-types"
 
-export const NODEPAD_FILE_VERSION = 1 as const
+export const OESIS_FILE_VERSION = 1 as const
 
 // ── Serialised types ──────────────────────────────────────────────────────────
 
-export interface NodepadBlock {
+export interface OesisBlock {
   id: string
   text: string
   timestamp: number
@@ -32,22 +32,22 @@ export interface NodepadBlock {
   subTasks?: { id: string; text: string; isDone: boolean; timestamp: number }[]
 }
 
-export interface NodepadGhostNote {
+export interface OesisGhostNote {
   id: string
   text: string
   category: string
   isGenerating: boolean
 }
 
-export interface NodepadFile {
-  version: typeof NODEPAD_FILE_VERSION
+export interface OesisFile {
+  version: typeof OESIS_FILE_VERSION
   exportedAt: number
   project: {
     id: string
     name: string
-    blocks: NodepadBlock[]
+    blocks: OesisBlock[]
     collapsedIds: string[]
-    ghostNotes: NodepadGhostNote[]
+    ghostNotes: OesisGhostNote[]
     lastGhostTexts?: string[]
     lastGhostBlockCount?: number
     lastGhostTimestamp?: number
@@ -56,7 +56,7 @@ export interface NodepadFile {
 
 // ── Export ────────────────────────────────────────────────────────────────────
 
-/** Serialise a project to a NodepadFile, stripping transient UI state. */
+/** Serialise a project to an OesisFile, stripping transient UI state. */
 export function serialiseProject(project: {
   id: string
   name: string
@@ -66,9 +66,9 @@ export function serialiseProject(project: {
   lastGhostTexts?: string[]
   lastGhostBlockCount?: number
   lastGhostTimestamp?: number
-}): NodepadFile {
+}): OesisFile {
   return {
-    version: NODEPAD_FILE_VERSION,
+    version: OESIS_FILE_VERSION,
     exportedAt: Date.now(),
     project: {
       id: project.id,
@@ -83,7 +83,7 @@ export function serialiseProject(project: {
       lastGhostTexts: project.lastGhostTexts,
       lastGhostBlockCount: project.lastGhostBlockCount,
       lastGhostTimestamp: project.lastGhostTimestamp,
-      blocks: project.blocks.map((b: any): NodepadBlock => ({
+      blocks: project.blocks.map((b: any): OesisBlock => ({
         id:           b.id,
         text:         b.text,
         timestamp:    b.timestamp,
@@ -101,8 +101,8 @@ export function serialiseProject(project: {
   }
 }
 
-/** Trigger a browser download of a .nodepad file for the given project. */
-export function downloadNodepadFile(project: {
+/** Trigger a browser download of an .oesis file for the given project. */
+export function downloadOesisFile(project: {
   id: string; name: string; blocks: any[]; collapsedIds: string[]
   ghostNotes?: any[]; lastGhostTexts?: string[]
   lastGhostBlockCount?: number; lastGhostTimestamp?: number
@@ -119,21 +119,21 @@ export function downloadNodepadFile(project: {
     .replace(/[^a-z0-9-]/g, "")
     .slice(0, 60)
   a.href     = url
-  a.download = `${slug || "project"}.nodepad`
+  a.download = `${slug || "project"}.oesis`
   a.click()
   URL.revokeObjectURL(url)
 }
 
 // ── Import ────────────────────────────────────────────────────────────────────
 
-export class NodepadParseError extends Error {}
+export class OesisParseError extends Error {}
 
 /**
- * Parse a .nodepad file string and return a project object ready to push
+ * Parse an .oesis file string and return a project object ready to push
  * into the projects list. Always assigns a fresh ID so there are no
  * collisions. Name conflicts get a copy suffix: "My Research (2)".
  */
-export function parseNodepadFile(
+export function parseOesisFile(
   raw: string,
   existingNames: string[],
 ): {
@@ -150,14 +150,14 @@ export function parseNodepadFile(
   try {
     data = JSON.parse(raw)
   } catch {
-    throw new NodepadParseError("Not a valid .nodepad file — JSON parse failed.")
+    throw new OesisParseError("Not a valid .oesis file — JSON parse failed.")
   }
 
   if (!data || typeof data !== "object") {
-    throw new NodepadParseError("Not a valid .nodepad file — unexpected root type.")
+    throw new OesisParseError("Not a valid .oesis file — unexpected root type.")
   }
   if (!data.project || !Array.isArray(data.project.blocks)) {
-    throw new NodepadParseError("Not a valid .nodepad file — missing project.blocks array.")
+    throw new OesisParseError("Not a valid .oesis file — missing project.blocks array.")
   }
 
   const src = data.project

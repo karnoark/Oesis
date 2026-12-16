@@ -26,7 +26,7 @@ export function proxy(req: NextRequest) {
 
   // Origin check — block requests from other origins.
   // Use strict URL parsing rather than substring matching to prevent
-  // bypasses like https://evil.com?nodepad.space passing the check.
+  // bypasses like https://evil.com?oesis.space passing the check.
   const origin  = req.headers.get("origin")  ?? ""
   const referer = req.headers.get("referer") ?? ""
   const host    = (req.headers.get("host") ?? "").split(":")[0] // strip port

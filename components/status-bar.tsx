@@ -202,7 +202,7 @@ export function StatusBar({
                 onHelpTooltipDismiss?.()
               }}
               className="p-1.5 rounded-sm transition-all duration-200 hover:bg-secondary text-muted-foreground/40 hover:text-foreground"
-              title="About oesis"
+              title="About Oesis"
             >
               <span className="font-mono text-[11px] font-black leading-none">?</span>
             </button>
