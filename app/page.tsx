@@ -9,7 +9,6 @@ import { ProjectSidebar } from "@/components/project-sidebar"
 import { StatusBar } from "@/components/status-bar"
 import { GhostPanel, type GhostNote } from "@/components/ghost-panel"
 import { VimInput } from "@/components/vim-input"
-import { IntroModal } from "@/components/intro-modal"
 import type { TextBlock } from "@/components/tile-card"
 import type { ContentType } from "@/lib/content-types"
 import { INITIAL_PROJECTS, mockGraphData } from "@/lib/initial-data"
@@ -53,7 +52,6 @@ export default function Page() {
   const [viewMode, setViewMode] = useState<"tiling" | "kanban" | "graph">("tiling")
   const [isCommandKOpen, setIsCommandKOpen] = useState(false)
   const [jumpToSettings, setJumpToSettings] = useState(false)
-  const [isIntroOpen, setIsIntroOpen] = useState(false)
   const [showHelpTooltip, setShowHelpTooltip] = useState(false)
   const helpTooltipTimer = useRef<NodeJS.Timeout | null>(null)
   const { settings, updateSettings, resolvedModelId, currentModel, isHydrated } = useAISettings()
@@ -81,16 +79,6 @@ export default function Page() {
   // Clean up undo toast timer on unmount
   useEffect(() => () => {
     if (undoToastTimer.current) clearTimeout(undoToastTimer.current)
-  }, [])
-
-  // ── Intro modal ──────────────────────────────────────────────────────────
-  const handleIntroClose = useCallback(() => {
-    setIsIntroOpen(false)
-    localStorage.setItem("nodepad-intro-seen", "true")
-    // Show the help tooltip for 6 seconds pointing to the ? button
-    setShowHelpTooltip(true)
-    if (helpTooltipTimer.current) clearTimeout(helpTooltipTimer.current)
-    helpTooltipTimer.current = setTimeout(() => setShowHelpTooltip(false), 6000)
   }, [])
 
   useEffect(() => () => {
@@ -195,9 +183,11 @@ export default function Page() {
     setActiveProjectId(initialActiveId)
     setIsLoaded(true)
 
-    // Show intro modal on first visit
+    // Show the help tooltip once on first visit.
     if (!localStorage.getItem("nodepad-intro-seen")) {
-      setIsIntroOpen(true)
+      setShowHelpTooltip(true)
+      localStorage.setItem("nodepad-intro-seen", "true")
+      helpTooltipTimer.current = setTimeout(() => setShowHelpTooltip(false), 6000)
     }
 
   }, [])
@@ -1236,8 +1226,6 @@ export default function Page() {
         viewMode={viewMode}
       />
 
-      {/* First-visit intro video modal */}
-      <IntroModal open={isIntroOpen} onClose={handleIntroClose} />
     </div>
   )
 }
