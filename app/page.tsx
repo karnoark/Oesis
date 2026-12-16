@@ -1237,7 +1237,7 @@ export default function Page() {
       />
 
       {/* First-visit intro video modal */}
-      {/* <IntroModal open={isIntroOpen} onClose={handleIntroClose} /> */}
+      <IntroModal open={isIntroOpen} onClose={handleIntroClose} />
     </div>
   )
 }
