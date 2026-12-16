@@ -417,6 +417,9 @@ export function GraphArea({
                 ))}
               </div>
 
+              <p className="text-[13px] text-white uppercase tracking-[0.15em] whitespace-nowrap">
+                {`type anything · #type to classify`}
+              </p>
             </div>
           </div>
         )}
