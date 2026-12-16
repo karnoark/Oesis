@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useEffect, useState, useCallback } from "react"
 import { TileCard, type TextBlock } from "@/components/tile-card"
 import { CONTENT_TYPE_CONFIG, type ContentType } from "@/lib/content-types"
-import { getRelatedIds, useModKey } from "@/lib/utils"
+import { getRelatedIds } from "@/lib/utils"
 import { TilingMinimap } from "./tiling-minimap"
 
 /** Number of tiles per BSP page */
@@ -79,7 +79,6 @@ export function TilingArea({
   onCopyToWorkspace,
   setActiveBlockGraphId,
 }: TilingAreaProps) {
-  const mod = useModKey()
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const [activePageIdx, setActivePageIdx] = useState(0)
   const [hoveredConnectionId, setHoveredConnectionId] = useState<string | null>(null)
@@ -335,9 +334,6 @@ export function TilingArea({
             </div>
 
 
-            <p className="text-[13px] text-white uppercase tracking-[0.15em] whitespace-nowrap">
-              {`Paste Your Journal Entry · · ${mod}K for commands`}
-            </p>
           </div>
         </div>
       )}
