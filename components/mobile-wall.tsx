@@ -12,7 +12,7 @@ export function MobileWall() {
               <div className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary/30" />
             </div>
         <span className="font-mono text-sm font-semibold tracking-tight text-foreground">
-          oesis
+          Oesis
         </span>
       </div>
 
@@ -21,7 +21,7 @@ export function MobileWall() {
         Spatial thinking needs space.
       </p>
       <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-        oesis is built for large screens. Open it on a desktop or laptop browser to get the full experience.
+        Oesis is built for large screens. Open it on a desktop or laptop browser to get the full experience.
       </p>
     </div>
   )

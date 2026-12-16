@@ -204,8 +204,8 @@ export async function fetchModelsFromProvider(
     "Authorization": `Bearer ${apiKey}`,
   }
   if (provider === "openrouter") {
-    headers["HTTP-Referer"] = "https://nodepad.space"
-    headers["X-Title"] = "nodepad"
+    headers["HTTP-Referer"] = "https://oesis.space"
+    headers["X-Title"] = "Oesis"
   }
   const res = await fetch(`${baseUrl}/models`, { headers })
   if (!res.ok) throw new Error(`Failed to fetch models (${res.status})`)
@@ -244,7 +244,7 @@ export interface AISettings {
   providerKeys?: Partial<Record<AIProvider, string>>
 }
 
-const STORAGE_KEY = "nodepad-ai-settings"
+const STORAGE_KEY = "oesis-ai-settings"
 
 function loadSettings(): AISettings {
   if (typeof window === "undefined") {
@@ -295,10 +295,6 @@ export function getProviderHeaders(config: AIConfig): Record<string, string> {
     "Content-Type": "application/json",
     "Authorization": `Bearer ${config.apiKey}`,
   }
-  // if (config.provider === "openrouter") {
-  //   base["HTTP-Referer"] = "https://nodepad.space"
-  //   base["X-Title"] = "nodepad"
-  // }
   return base
 }
 

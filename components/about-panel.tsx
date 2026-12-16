@@ -1,11 +1,10 @@
 "use client"
 
-import { useState, useCallback } from "react"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { CONTENT_TYPE_CONFIG } from "@/lib/content-types"
 import {
   Sparkles, Layers, Kanban, GitFork, FolderDown,
-  FolderInput, Download, Brain, Zap, Globe, Search, Check, Mail,
+  FolderInput, Download, Brain, Zap, Globe, Search,
   ArrowRight
 } from "lucide-react"
 import { useModKey } from "@/lib/utils"
@@ -13,42 +12,6 @@ import { useModKey } from "@/lib/utils"
 interface AboutPanelProps {
   open: boolean
   onClose: () => void
-}
-
-function CopyEmailButton() {
-  const [copied, setCopied] = useState(false)
-
-  const handleCopy = useCallback(() => {
-    navigator.clipboard.writeText("mskayyali@me.com").then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    })
-  }, [])
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest border px-2 py-0.5 rounded-sm transition-all duration-300 cursor-pointer"
-      style={{
-        color:       copied ? "var(--color-emerald-400, #34d399)" : "color-mix(in oklch, var(--primary) 60%, transparent)",
-        borderColor: copied ? "color-mix(in oklch, var(--color-emerald-400, #34d399) 35%, transparent)" : "color-mix(in oklch, var(--primary) 25%, transparent)",
-      }}
-    >
-      <span className="relative flex items-center" style={{ width: "12px", height: "12px" }}>
-        <Mail
-          className="absolute inset-0 transition-all duration-300"
-          style={{ width: "12px", height: "12px", opacity: copied ? 0 : 1, transform: copied ? "scale(0.6)" : "scale(1)" }}
-        />
-        <Check
-          className="absolute inset-0 transition-all duration-300"
-          style={{ width: "12px", height: "12px", opacity: copied ? 1 : 0, transform: copied ? "scale(1)" : "scale(0.6)" }}
-        />
-      </span>
-      <span className="transition-all duration-300" style={{ opacity: copied ? 0.7 : 1 }}>
-        {copied ? "Copied!" : "Copy email"}
-      </span>
-    </button>
-  )
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -103,7 +66,7 @@ export function AboutPanel({ open, onClose }: AboutPanelProps) {
         side="right"
         className="w-full sm:max-w-2xl flex flex-col gap-0 p-0 bg-card border-l border-border z-[200] overflow-hidden"
       >
-        <SheetTitle className="sr-only">About oesis</SheetTitle>
+        <SheetTitle className="sr-only">About Oesis</SheetTitle>
 
         {/* Header */}
         <div className="flex-shrink-0 px-8 pt-8 pb-6 border-b border-border">
@@ -114,13 +77,8 @@ export function AboutPanel({ open, onClose }: AboutPanelProps) {
               <div className="absolute right-1 top-1 h-1 w-1 rounded-full bg-primary/50" />
               <div className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary/30" />
             </div>
-            <h1 className="font-mono text-xl font-black text-foreground tracking-tight">oesis</h1>
+            <h1 className="font-mono text-xl font-black text-foreground tracking-tight">Oesis</h1>
           </div>
-          {/* <p className="text-base text-muted-foreground leading-relaxed max-w-lg">
-            A thinking partner for making sense of yourself, not just getting answers.
-            For thoughts that don't fit into a chat window.
-            Built from the frustration of having thoughts scattered across chats and journals.
-          </p> */}
           <ul className="text-base text-muted-foreground max-w-lg">
             <li>A thinking partner for making sense of yourself, not just getting answers.</li>
             <li>Built from the frustration of having thoughts scattered across chats and journals.</li>
@@ -128,48 +86,10 @@ export function AboutPanel({ open, onClose }: AboutPanelProps) {
           <p className="mt-2 text-xs font-mono text-primary/60 uppercase tracking-widest">
             No chat · No prompts · AI that augments your thinking
           </p>
-          {/* <p className="mt-3 text-xs text-muted-foreground/50 flex items-center gap-3 flex-wrap">
-            <span>
-              A design experiment by{" "}
-              <a
-                href="http://mskayyali.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground/70 hover:text-foreground underline underline-offset-2 transition-colors"
-              >
-                Saleh Kayyali
-              </a>
-            </span>
-            <a
-              href="https://github.com/mskayyali/oesis"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground/50 hover:text-foreground border border-white/10 hover:border-white/25 px-2 py-0.5 rounded-sm transition-colors"
-            >
-              Source code ↗
-            </a>
-            <CopyEmailButton />
-          </p>
-          <p className="mt-1.5 text-xs text-muted-foreground/35">
-            This app uses anonymous analytics (Umami) to track feature interactions — views switched, exports, synthesis events. No note content, no personal data, no cross-site tracking.
-          </p> */}
         </div>
 
         {/* Scrollable body */}
         <div className="flex-1 overflow-y-auto px-8 py-6 space-y-8">
-
-          {/* Intro video
-          <Section title="Watch the intro">
-            <div className="relative w-full rounded-sm overflow-hidden border border-border/50" style={{ paddingBottom: "56.25%" }}>
-              <iframe
-                className="absolute inset-0 w-full h-full"
-                src="https://www.youtube-nocookie.com/embed/nCLY7rHAjWE?rel=0&modestbranding=1&color=white"
-                title="oesis introduction"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-          </Section> */}
 
           {/* The idea */}
          <Section title="The idea">
@@ -286,7 +206,7 @@ export function AboutPanel({ open, onClose }: AboutPanelProps) {
           {/* Content types */}
           {/* <Section title="Content types">
             <p className="text-sm text-muted-foreground mb-3">
-              oesis recognises 14 types of thinking. Each node is classified into one automatically, and given a colour to match.
+              Oesis recognises 14 types of thinking. Each node is classified into one automatically, and given a colour to match.
             </p>
             <div className="grid grid-cols-2 gap-2">
               {CONTENT_TYPE_HIGHLIGHTS.map((type) => {
@@ -344,7 +264,7 @@ export function AboutPanel({ open, onClose }: AboutPanelProps) {
                 { icon: Zap, title: "Contextual annotation", desc: "The AI reads your whole canvas and writes a 2–4 sentence annotation for each node that explains it in the context of everything else." },
                 { icon: Search, title: "Connection mapping", desc: "Hover the dot indicator on any tile header to dim unrelated nodes and reveal which nodes are semantically connected. In Graph view, the same connections drive the layout — connected nodes pull toward each other." },
                 { icon: Globe, title: "Web grounding", desc: "Enable web grounding in settings to have claims, questions, and references verified against live sources. Citations appear inline." },
-                { icon: Sparkles, title: "Synthesis", desc: "After ≥3 nodes, oesis quietly generates an emergent thesis — a 15–25 word synthesis of what you're actually thinking about. Solidify it to keep it, or dismiss." },
+                { icon: Sparkles, title: "Synthesis", desc: "After ≥3 nodes, Oesis quietly generates an emergent thesis — a 15–25 word synthesis of what you're actually thinking about. Solidify it to keep it, or dismiss." },
               ].map(({ icon: Icon, title, desc }) => (
                 <div key={title} className="flex gap-3">
                   <Icon className="h-4 w-4 flex-shrink-0 text-primary/70 mt-0.5" />
@@ -400,7 +320,7 @@ export function AboutPanel({ open, onClose }: AboutPanelProps) {
           {/* <Section title="Tips">
             <ul className="space-y-2">
               {[
-                "Write in fragments — oesis handles the structure. You don't need to write in full sentences.",
+                "Write in fragments — Oesis handles the structure. You don't need to write in full sentences.",
                 "Mix types freely. A canvas with claims, questions, and quotes is richer than one with only one type.",
                 "Switch to Graph view (via ⌘K → Graph) to understand which nodes are central to your thinking and which are peripheral.",
                 "The canvas index (⌘K → Index) groups nodes by category — hovering a title in the index highlights the matching node in any view.",
