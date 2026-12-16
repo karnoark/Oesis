@@ -334,6 +334,9 @@ export function TilingArea({
             </div>
 
 
+            <p className="text-[13px] text-white uppercase tracking-[0.15em] whitespace-nowrap">
+              Paste your journal entry
+            </p>
           </div>
         </div>
       )}
