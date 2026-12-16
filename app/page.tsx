@@ -16,7 +16,7 @@ import { useAISettings } from "@/lib/ai-settings"
 import { newEnrichBlockClient } from "@/lib/ai-enrich"
 import { generateGhostClient } from "@/lib/ai-ghost"
 import { exportToMarkdown, downloadMarkdown, copyToClipboard } from "@/lib/export"
-import { downloadNodepadFile, parseNodepadFile, NodepadParseError } from "@/lib/nodepad-format"
+import { downloadOesisFile, parseOesisFile, OesisParseError } from "@/lib/oesis-format"
 import { detectContentType } from "@/lib/detect-content-type"
 import { TileIndex } from "@/components/tile-index"
 import { NewGraphArea } from "@/components/new-graph-area"
@@ -124,16 +124,16 @@ export default function Page() {
   // 1. Persistence: Initial Load & Migration
   useEffect(() => {
     console.log("Page Component: Hydrated on client-side")
-    const savedProjects = localStorage.getItem("nodepad-projects")
-    const savedActiveId = localStorage.getItem("nodepad-active-project")
+    const savedProjects = localStorage.getItem("oesis-projects")
+    const savedActiveId = localStorage.getItem("oesis-active-project")
     
-    const oldBlocks = localStorage.getItem("nodepad-blocks")
-    const oldCollapsed = localStorage.getItem("nodepad-collapsed")
+    const oldBlocks = localStorage.getItem("oesis-blocks")
+    const oldCollapsed = localStorage.getItem("oesis-collapsed")
 
     let initialProjects: Project[] = []
     let initialActiveId = ""
 
-    const backupProjects = localStorage.getItem("nodepad-backup")
+    const backupProjects = localStorage.getItem("oesis-backup")
 
     if (savedProjects) {
       try {
@@ -150,7 +150,7 @@ export default function Page() {
       try {
         initialProjects = JSON.parse(backupProjects)
         initialActiveId = initialProjects[0]?.id || ""
-        console.info("Restored from nodepad-backup")
+        console.info("Restored from oesis-backup")
       } catch (e) {
         console.error("Backup restore also failed", e)
       }
@@ -184,9 +184,9 @@ export default function Page() {
     setIsLoaded(true)
 
     // Show the help tooltip once on first visit.
-    if (!localStorage.getItem("nodepad-intro-seen")) {
+    if (!localStorage.getItem("oesis-help-tooltip-seen")) {
       setShowHelpTooltip(true)
-      localStorage.setItem("nodepad-intro-seen", "true")
+      localStorage.setItem("oesis-help-tooltip-seen", "true")
       helpTooltipTimer.current = setTimeout(() => setShowHelpTooltip(false), 6000)
     }
 
@@ -195,20 +195,20 @@ export default function Page() {
   // 2. Persistence: Save on Change
   useEffect(() => {
     if (!isLoaded) return
-    localStorage.setItem("nodepad-projects", JSON.stringify(projects))
-    localStorage.setItem("nodepad-active-project", activeProjectId)
+    localStorage.setItem("oesis-projects", JSON.stringify(projects))
+    localStorage.setItem("oesis-active-project", activeProjectId)
   }, [projects, activeProjectId, isLoaded])
 
   // 3. Silent rolling backup — written on every change, separate key.
-  //    If nodepad-projects is ever wiped, the load effect can fall back to this.
+  //    If oesis-projects is ever wiped, the load effect can fall back to this.
   useEffect(() => {
     if (!isLoaded || projects.length === 0) return
     try {
-      localStorage.setItem("nodepad-backup", JSON.stringify(projects))
+      localStorage.setItem("oesis-backup", JSON.stringify(projects))
     } catch { /* quota exceeded — skip silently */ }
   }, [projects, isLoaded])
 
-  // Hidden file input for .nodepad import — triggered from sidebar or ⌘K
+  // Hidden file input for .oesis import — triggered from sidebar or ⌘K
   const importInputRef = useRef<HTMLInputElement>(null)
 
   const handleImportFile = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
@@ -219,15 +219,15 @@ export default function Page() {
       try {
         const raw = ev.target?.result as string
         const names = projectsRef.current.map(p => p.name)
-        const imported = parseNodepadFile(raw, names) as Project
+        const imported = parseOesisFile(raw, names) as Project
         setProjects(prev => [...prev, imported])
         setActiveProjectId(imported.id)
         setIsSidebarOpen(false)
       } catch (err) {
-        if (err instanceof NodepadParseError) {
+        if (err instanceof OesisParseError) {
           alert(err.message)
         } else {
-          alert("Could not import file — make sure it's a valid .nodepad file.")
+          alert("Could not import file — make sure it's a valid .oesis file.")
         }
       }
     }
@@ -978,14 +978,14 @@ export default function Page() {
     } else if (cmd === "clear") clearBlocks()
     else if (cmd === "help") window.open("https://github.com/albingroen/react-cmdk", "_blank")
     
-    // .nodepad export / import
-    else if (cmd === "export-nodepad") {
+    // .oesis export / import
+    else if (cmd === "export-oesis") {
       setProjects(prev => {
         const proj = prev.find(p => p.id === activeProjectId)
-        if (proj) downloadNodepadFile(proj)
+        if (proj) downloadOesisFile(proj)
         return prev
       })
-    } else if (cmd === "import-nodepad") {
+    } else if (cmd === "import-oesis") {
       importInputRef.current?.click()
     }
 
@@ -1034,11 +1034,11 @@ export default function Page() {
 
   return (
     <div className="flex h-dvh overflow-hidden bg-background">
-      {/* Hidden file input for .nodepad import */}
+      {/* Hidden file input for .oesis import */}
       <input
         ref={importInputRef}
         type="file"
-        accept=".nodepad,.json"
+        accept=".oesis,.json"
         className="hidden"
         onChange={handleImportFile}
       />
@@ -1053,7 +1053,6 @@ export default function Page() {
         onCreateProject={createProject}
         onRenameProject={renameProject}
         onDeleteProject={deleteProject}
-        onImportProject={() => importInputRef.current?.click()}
         aiSettings={settings}
         onUpdateAISettings={updateSettings}
         openToSettings={jumpToSettings}

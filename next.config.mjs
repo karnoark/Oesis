@@ -45,16 +45,16 @@ const nextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cloud.umami.is",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
               "style-src 'self' 'unsafe-inline'",
               // Allow all HTTPS so user-configured custom base URLs (arbitrary
               // OpenAI-compatible endpoints) are not blocked by CSP. Enumerating
               // specific provider domains is incompatible with a custom-URL feature.
               // http://localhost:* covers local providers (Ollama, LM Studio, vLLM).
               "connect-src 'self' https: http://localhost:*",
-              "img-src 'self' data: blob: https://i.ytimg.com",
+              "img-src 'self' data: blob:",
               "font-src 'self' data:",
-              "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
+              "frame-src 'none'",
               "frame-ancestors 'none'",
             ].join("; "),
           },

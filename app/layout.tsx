@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono, Vazirmatn } from 'next/font/google'
-import Script from 'next/script'
 import { MobileWall } from '@/components/mobile-wall'
 import './globals.css'
 
@@ -13,23 +12,23 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
-  title: 'oesis',
+  title: 'Oesis',
   description: 'A tool where AI augments your thinking — not replaces it.',
   icons: {
     icon: [{ url: '/oesis-logo.svg', type: 'image/svg+xml' }],
     apple: '/apple-icon.png',
   },
   openGraph: {
-    title: 'oesis',
+    title: 'Oesis',
     description: 'A tool where AI augments your thinking — not replaces it.',
     url: 'https://oesis.space',
-    siteName: 'oesis',
+    siteName: 'Oesis',
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'oesis',
+    title: 'Oesis',
     description: 'A tool where AI augments your thinking — not replaces it.',
   },
 }
@@ -44,13 +43,6 @@ export default function RootLayout({
       <body className={`font-sans antialiased ${vazirmatn.variable}`} suppressHydrationWarning>
         <MobileWall />
         {children}
-        {/* Umami analytics — nodepad.space only. Remove or replace with your
-            own data-website-id if self-hosting. Safe to delete entirely. */}
-        {/* <Script
-          src="https://cloud.umami.is/script.js"
-          data-website-id="334833bb-9911-4ddb-b3f2-6df25795cd0e"
-          strategy="afterInteractive"
-        /> */}
       </body>
     </html>
   )

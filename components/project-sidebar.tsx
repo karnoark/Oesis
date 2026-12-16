@@ -17,7 +17,6 @@ import {
   Eye,
   EyeOff,
   Save,
-  FolderInput,
   Search,
 } from "lucide-react"
 import {
@@ -44,7 +43,6 @@ interface ProjectSidebarProps {
   activeProjectId: string
   onSelectProject: (id: string) => void
   onCreateProject: () => void
-  onImportProject: () => void
   onRenameProject: (id: string, newName: string) => void
   onDeleteProject: (id: string) => void
   openToSettings?: boolean
@@ -61,7 +59,6 @@ export function ProjectSidebar({
   activeProjectId,
   onSelectProject,
   onCreateProject,
-  onImportProject,
   onRenameProject,
   onDeleteProject,
   aiSettings,
@@ -676,14 +673,6 @@ export function ProjectSidebar({
                 <span>New Space</span>
                 <Plus className="h-3.5 w-3.5" />
               </button>
-              {/* <button
-                onClick={onImportProject}
-                className="flex items-center justify-between w-full h-8 px-2.5 rounded-sm bg-white/5 hover:bg-white/10 text-muted-foreground hover:text-foreground font-mono text-[9px] font-bold uppercase tracking-[0.1em] transition-all active:scale-[0.98] border border-white/5"
-                title="Import a .nodepad file"
-              >
-                <span>Import .nodepad</span>
-                <FolderInput className="h-3.5 w-3.5" />
-              </button> */}
               <button
                 onClick={() => setShowSettings(true)}
                 className="flex items-center justify-between w-full h-8 px-2.5 rounded-sm bg-white/5 hover:bg-white/10 text-muted-foreground hover:text-foreground font-mono text-[9px] font-bold uppercase tracking-[0.1em] transition-all active:scale-[0.98] border border-white/5"
